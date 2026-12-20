@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reschio Hub — GMC Defence</title>
+  <meta name="theme-color" content="#1e1e1e" />
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --surface-2: #2e2e2e;
+      --border: #383838;
+      --text: #f9f9f9;
+      --muted: #b3b3b3;
+      --accent: #ee001f;
+      --green-bg: #123322;
+      --green-bd: #22c55e;
+      --green-tx: #86efac;
+      --red-bg: #3a1216;
+      --red-bd: #ef4444;
+      --red-tx: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    header img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      margin: 28px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: var(--green-bg);
+      border-color: var(--green-bd);
+      color: var(--green-tx);
+    }
+
+    .badge-login {
+      background: var(--red-bg);
+      border-color: var(--red-bd);
+      color: var(--red-tx);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./assets/gmc_crest_light.png" alt="GMC Defence" onerror="this.style.display='none'" />
+    <div class="brand">
+      <h1>RESCHIO HUB</h1>
+      <div class="sub">GMC Defence Services · Castello di Reschio</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">Strumenti Operativi Gate House & Supervisor</div>
+    <div class="grid">
+      <a class="card" href="https://gmc-defence-services.github.io/reschio-targhe/">
+        <div class="card-top">
+          <div class="card-title">Reschio — Controllo Targhe</div>
+          <span class="badge badge-active">AES-256 · OFFLINE</span>
+        </div>
+        <div class="card-desc">
+          Dashboard cifrata per verifica accessi veicoli autorizzati (Parcheggio -3 e tenuta).
+        </div>
+        <div class="card-meta">
+          <span>RISERVATO</span>
+          <span>Apri strumento →</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://gmc-defence-services.github.io/reschio-allarmi/">
+        <div class="card-top">
+          <div class="card-title">Reschio — Codici Allarme</div>
+          <span class="badge badge-login">LOGIN</span>
+        </div>
+        <div class="card-desc">
+          Consultazione tracciata dei codici allarme casali. Richiede credenziali Firebase e cognome operatore di turno.
+        </div>
+        <div class="card-meta">
+          <span>RISERVATO · AUDIT ATTIVO</span>
+          <span>Apri strumento →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    GMC Defence Services S.r.l. · Accesso riservato al personale autorizzato
+  </footer>
+</body>
+</html>
