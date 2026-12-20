@@ -140,9 +140,9 @@
 
     .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .card-title { font-size: 15px; font-weight: 700; color: var(--gmc-light); }
-    .card-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--gmc-muted); }
+    .card-code { font-size: 12px; color: var(--gmc-muted); }
     .card p, .card li { font-size: 13.5px; color: #e0e0e0; }
-    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .card ul, .card ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
     .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .badge {
@@ -188,73 +188,63 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-tag">GMC Defence Services • Standard 2026</div>
-      <h2>RESCHIO HUB — GUIDA OPERATIVA</h2>
-      <p>Istruzioni rapide per Gate House e Supervisor (accessibile senza login)</p>
+      <div class="hero-tag">GMC Defence Services • Guida Operatori</div>
+      <h2>RESCHIO HUB — GUIDA RAPIDA</h2>
+      <p>Come usare Controllo Targhe e Codici Allarme durante il turno</p>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">1</span>Cos'è Reschio Hub</h2>
-      <div class="card">
-        <ul>
-          <li>Portale unico in <strong>dark mode</strong> dedicato agli operatori di <strong>Castello di Reschio</strong> (Gate House e Supervisor).</li>
-          <li>Raccoglie in un solo punto gli strumenti ufficiali di controllo accessi veicoli e consultazione codici allarme.</li>
-          <li>Questa guida è consultabile liberamente <strong>senza credenziali</strong> direttamente dalla home di Reschio Hub.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title"><span class="section-num">2</span>Strumenti Disponibili</h2>
-
+      <h2 class="section-title"><span class="section-num">1</span>Controllo Targhe</h2>
       <article class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Reschio — Controllo Targhe</div>
-            <div class="card-code">reschio-targhe</div>
+            <div class="card-title">Come verificare un veicolo</div>
+            <div class="card-code">Parcheggio -3 e accessi in tenuta</div>
           </div>
           <div class="badges">
-            <span class="badge badge-green">AES-256 · OFFLINE</span>
-            <span class="badge badge-red">RISERVATO</span>
+            <span class="badge badge-green">OFFLINE</span>
           </div>
         </div>
-        <ul>
-          <li>Dashboard cifrata <strong>AES-256-GCM</strong> per la verifica dei veicoli autorizzati (Parcheggio -3 e tenuta).</li>
-          <li>Funziona anche <strong>offline</strong> una volta aperta e salvata nella cache del dispositivo.</li>
-          <li>Ricerca mirata per targa o nominativo con inserimento di almeno <strong>3 caratteri</strong>.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Reschio — Codici Allarme</div>
-            <div class="card-code">reschio-allarmi</div>
-          </div>
-          <div class="badges">
-            <span class="badge badge-red">LOGIN</span>
-            <span class="badge badge-gray">AUDIT ATTIVO</span>
-          </div>
-        </div>
-        <p>Consultazione tracciata dei codici allarme casali con architettura a <strong>Doppio Cancello</strong>:</p>
-        <ul>
-          <li><strong>1° Cancello (Schede Operative):</strong> accesso rapido con nome utente <code>GateHouse</code> e password di sito (sessione estesa) per vedere posizione tastiera, gestione GH e note operative.</li>
-          <li><strong>2° Cancello (Sblocco Codici):</strong> autenticazione Firebase (email + password) per sbloccare temporaneamente (<strong>20 secondi</strong>) i codici di inserimento/disinserimento con watermark dinamico.</li>
-          <li><strong>Ruoli & Audit Log:</strong> cognome operatore obbligatorio per <em>Gate House</em>; per <em>Supervisor</em> default automatico <code>SUPERVISORE</code> se lasciato vuoto. Ogni sblocco è registrato in modo permanente su Firestore e sincronizzato su Google Sheet.</li>
-        </ul>
+        <ol>
+          <li>Apri <strong>Reschio — Controllo Targhe</strong> dalla home di Reschio Hub.</li>
+          <li>Inserisci le tue <strong>credenziali operatore</strong> e premi <strong>Sblocca Archivio</strong>.</li>
+          <li>Nella barra di ricerca digita almeno <strong>3 caratteri</strong> (puoi cercare per <strong>targa</strong> oppure per <strong>cognome / nominativo</strong> del proprietario).</li>
+          <li>Controlla il risultato e l'eventuale abilitazione al <strong>Parcheggio -3</strong>. Se non hai segnale, lo strumento funziona comunque <strong>senza connessione</strong> dopo la prima apertura.</li>
+        </ol>
       </article>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">3</span>Regole d'uso & Sicurezza</h2>
+      <h2 class="section-title"><span class="section-num">2</span>Codici Allarme</h2>
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Come consultare un codice</div>
+            <div class="card-code">Accesso protetto in 2 passaggi</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-red">TRACCIATO</span>
+          </div>
+        </div>
+        <ol>
+          <li><strong>1° passaggio (Informazioni rapide):</strong> apri <strong>Reschio — Codici Allarme</strong> ed entra con le credenziali di sito (<code>GateHouse</code>). Potrai subito cercare la struttura e leggere <strong>posizione della tastiera</strong>, gestione e note operative.</li>
+          <li><strong>2° passaggio (Sblocco del codice):</strong> se ti serve davvero il codice numerico, inserisci le tue credenziali di accesso e scrivi il tuo <strong>cognome</strong> (obbligatorio per gli operatori).</li>
+          <li>Il codice resterà visibile sullo schermo per <strong>20 secondi</strong>, poi si richiuderà automaticamente per sicurezza.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">3</span>Tracciabilità e Sicurezza</h2>
       <div class="alert-box">
-        <strong>Riservatezza credenziali:</strong> non fotografare, trascrivere su carta o condividere in chat i codici allarme o le password di accesso.
+        <strong>Ogni controllo viene registrato:</strong> ad ogni ricerca o visualizzazione di targhe e codici allarme, il sistema salva automaticamente il <strong>nominativo di chi ha effettuato il controllo</strong>, la struttura consultata e data/ora dell'operazione.
       </div>
       <div class="card">
         <ul>
-          <li><strong>Navigazione rapida:</strong> usa il tasto <strong>← Reschio Hub</strong> in alto a destra per rientrare subito al portale principale.</li>
-          <li><strong>Aggiornamenti:</strong> in caso di mancato caricamento dopo un aggiornamento, ricarica la pagina dal browser per svuotare la cache.</li>
-          <li><strong>Anomalie:</strong> segnala immediatamente al Supervisor di turno o alla Centrale Operativa qualsiasi discrepanza su targhe, codici o note di sito.</li>
+          <li><strong>Non fotografare lo schermo:</strong> non salvare codici allarme o targhe su carta, screenshot o chat WhatsApp.</li>
+          <li><strong>Usa solo il tuo account:</strong> non lasciare mai la sessione aperta e non cedere le tue credenziali ad altri colleghi.</li>
+          <li><strong>Rientro rapido:</strong> usa il tasto <strong>← Reschio Hub</strong> in alto a destra per tornare alla schermata principale.</li>
+          <li><strong>In caso di problemi:</strong> se un dato non risulta aggiornato o hai dubbi, contatta subito il Supervisor di turno o la Centrale Operativa.</li>
         </ul>
       </div>
     </section>
