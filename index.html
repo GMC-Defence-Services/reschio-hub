@@ -218,6 +218,25 @@ header .sub {
   padding: 0 !important;
 }
 
+  
+/* === DESKTOP RESPONSIVE & TYPOGRAPHY (+1-2px) === */
+@media (min-width: 768px) {
+  main {
+    max-width: 1080px !important;
+    margin: 36px auto !important;
+    padding: 0 24px !important;
+  }
+  .section-title { font-size: 0.88rem !important; }
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 18px !important;
+  }
+  .card { padding: 22px 24px !important; }
+  .card-title { font-size: 1.15rem !important; }
+  .card-desc { font-size: 0.98rem !important; line-height: 1.5 !important; }
+  .card-meta { font-size: 0.84rem !important; }
+}
+
   </style>
 </head>
 <body>
