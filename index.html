@@ -14,6 +14,7 @@
       --text: #f9f9f9;
       --muted: #b3b3b3;
       --accent: #ee001f;
+      --wa: #16a34a;
       --green-bg: #123322;
       --green-bd: #22c55e;
       --green-tx: #86efac;
@@ -154,6 +155,64 @@
       border-top: 1px solid var(--border);
     }
 
+    /* ===== ASSISTENZA TECNICA PIATTAFORMA ===== */
+    .support-card {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .support-card__title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .support-card__subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .support-card__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .support-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: #1a1a1a;
+      border: 1px solid #404040;
+    }
+
+    .support-btn:active { transform: scale(0.98); }
+
+    .support-btn--wa {
+      background: var(--wa);
+      border-color: var(--wa);
+    }
+
+    .support-card__note {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     footer {
       text-align: center;
       padding: 20px 16px;
@@ -235,6 +294,10 @@ header .sub {
   .card-title { font-size: 1.15rem !important; }
   .card-desc { font-size: 0.98rem !important; line-height: 1.5 !important; }
   .card-meta { font-size: 0.84rem !important; }
+  .support-card { padding: 22px 24px !important; }
+  .support-card__title { font-size: 1.1rem !important; }
+  .support-card__subtitle { font-size: 0.95rem !important; }
+  .support-card__actions { grid-template-columns: 1fr 1fr !important; }
 }
 
   </style>
@@ -346,6 +409,32 @@ header .sub {
         </div>
       </a>
     </div>
+
+    <section class="support-card" aria-label="Assistenza Tecnica Piattaforma">
+      <h2 class="support-card__title">Assistenza Tecnica Piattaforma</h2>
+      <p class="support-card__subtitle">
+        Hai problemi con l'accesso, i PIN o il funzionamento delle app? Contatta il supporto diretto.
+      </p>
+      <div class="support-card__actions">
+        <a
+          class="support-btn support-btn--wa"
+          href="https://wa.me/393922095994?text=Ciao%2C%20ho%20bisogno%20di%20assistenza%20tecnica%20da%20reschio-hub.%0AApp%20interessata%3A%20%0AProblema%20riscontrato%3A%20%0ADispositivo%3A%20"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+        <a
+          class="support-btn"
+          href="mailto:a.dorsi@gmcdefence.net?subject=%5BAssistenza%20Tecnica%5D%20reschio-hub&body=Hub%20%2F%20App%20interessata%3A%20reschio-hub%0AProblema%20riscontrato%3A%20%0ADispositivo%3A%20"
+        >
+          Email
+        </a>
+      </div>
+      <p class="support-card__note">
+        Solo per problemi tecnici delle piattaforme. Per urgenze di servizio contattare il Supervisore.
+      </p>
+    </section>
   </main>
 
   <footer>
