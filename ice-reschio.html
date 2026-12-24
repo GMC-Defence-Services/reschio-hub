@@ -340,7 +340,9 @@
     const toast = document.getElementById("toast");
 
     function esc(s) {
-      return String(s).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+      const div = document.createElement("div");
+      div.textContent = String(s == null ? "" : s);
+      return div.innerHTML;
     }
     function telClean(n) {
       return n.replace(/[^+\d]/g, "");
