@@ -15,6 +15,8 @@
       --muted: #a3a3a3;
       --accent: #ee001f;
       --accent-hover: #c9001a;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -58,8 +60,21 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       white-space: nowrap;
+      cursor: pointer;
     }
     .btn-ghost:hover { border-color: var(--accent); background: #303030; }
+    .btn-red {
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-red:hover { background: var(--accent-hover); }
 
     main {
       width: 100%;
@@ -120,15 +135,21 @@
     .gps-coords { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--text); }
     .gps-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
     .search-box {
-      width: 100%;
+      flex: 1 1 240px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       color: var(--text);
       font-size: 14px;
-      margin-bottom: 12px;
     }
     .pills {
       display: flex;
@@ -190,9 +211,27 @@
     .badge-blue { background: #1e3a5f; color: #93c5fd; }
     .badge-green { background: #14532d; color: #86efac; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .phone-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #323232;
+    }
     .act-btn {
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
@@ -204,6 +243,24 @@
     }
     .act-btn:hover { background: #2f2f2f; border-color: #555; }
     .act-btn.call { border-color: var(--accent); }
+    .act-btn.wa {
+      background: var(--wa);
+      border-color: var(--wa);
+      color: #fff;
+    }
+    .act-btn.wa:hover { background: var(--wa-hover); }
+    .mini-btn {
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2f2f2f;
+      color: var(--text);
+      border: 1px solid #444;
+    }
+    .mini-btn:hover { background: #3d3d3d; }
+    .mini-btn.del:hover { border-color: var(--accent); color: #ff6b7d; }
 
     .note-panel {
       margin-top: 20px;
@@ -215,6 +272,50 @@
       color: var(--muted);
     }
     .note-panel h3 { font-size: 13px; color: var(--text); text-transform: uppercase; margin-bottom: 6px; }
+
+    /* Modal Edit */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal h2 { font-size: 16px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -281,7 +382,12 @@
       </div>
     </section>
 
-    <input id="search" class="search-box" type="search" placeholder="Cerca presidio, nome, ruolo o numero..." />
+    <div class="toolbar">
+      <input id="search" class="search-box" type="search" placeholder="Cerca presidio, nome, ruolo o numero..." />
+      <button id="btnNew" class="btn-red" type="button">+ Nuovo</button>
+      <button id="btnExport" class="btn-ghost" type="button">Esporta JSON</button>
+      <button id="btnReset" class="btn-ghost" type="button">Ripristina</button>
+    </div>
 
     <div id="pills" class="pills">
       <button class="pill active" data-cat="TUTTI">Tutti</button>
@@ -300,11 +406,50 @@
     </section>
   </main>
 
-  <footer>GMC Defence Services S.r.l. • Protocollo Emergenze Castello di Reschio</footer>
+  <!-- Modale Crea / Modifica -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <form id="editForm" class="modal">
+      <h2 id="modalTitle">Modifica Contatto</h2>
+      <input type="hidden" id="editIndex" />
+      <div class="field">
+        <label for="fTitle">Titolo / Nominativo</label>
+        <input id="fTitle" type="text" required />
+      </div>
+      <div class="field">
+        <label for="fSub">Sottotitolo / Ruolo</label>
+        <input id="fSub" type="text" />
+      </div>
+      <div class="field">
+        <label for="fCat">Categoria</label>
+        <select id="fCat">
+          <option value="MEDICO">Ospedali & Guardia</option>
+          <option value="FFOO">Forze dell'Ordine</option>
+          <option value="GMC">GMC Defence</option>
+          <option value="RESCHIO">Reschio & Manutenzione</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fBadge">Etichetta Badge (es. H24, CEO, RESP, GM)</label>
+        <input id="fBadge" type="text" />
+      </div>
+      <div class="field">
+        <label for="fPhones">Numeri di telefono (separati da virgola)</label>
+        <input id="fPhones" type="text" placeholder="es. +39 335 1234567, 075 123456" />
+      </div>
+      <div class="modal-actions">
+        <button id="btnCancel" class="btn-ghost" type="button">Annulla</button>
+        <button class="btn-red" type="submit">Salva</button>
+      </div>
+    </form>
+  </div>
+
+  <footer>GMC Defence Services S.r.l. • Protocollo Emergenze Castello di Reschio (modifiche salvate in locale)</footer>
   <div id="toast" class="toast">Copiato negli appunti</div>
 
   <script>
-    const ITEMS = [
+    const STORAGE_KEY = "reschio_ice_items_v1";
+
+    const DEFAULT_ITEMS = [
       // MEDICO
       { cat: "MEDICO", badge: "H24", badgeClass: "badge-red", title: "Ospedale Umbertide (H24)", sub: "Presidio Ospedaliero", phones: ["075 9422111"] },
       { cat: "MEDICO", badge: "MEDICO", badgeClass: "badge-red", title: "Guardia Medica Umbertide", sub: "Continuità Assistenziale", phones: ["075 8939904"] },
@@ -334,55 +479,177 @@
       { cat: "RESCHIO", badge: "NOTA", badgeClass: "", title: "Emergenza Elettrica / Idrica", sub: "Contattare FRONT-DESK per reperibilità", phones: [] }
     ];
 
+    function badgeClassForCat(cat) {
+      if (cat === "MEDICO") return "badge-red";
+      if (cat === "FFOO") return "badge-blue";
+      if (cat === "GMC") return "badge-green";
+      return "";
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    let items = loadItems();
     let activeCat = "TUTTI";
+
     const grid = document.getElementById("grid");
     const search = document.getElementById("search");
     const toast = document.getElementById("toast");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const editForm = document.getElementById("editForm");
 
     function esc(s) {
       const div = document.createElement("div");
       div.textContent = String(s == null ? "" : s);
       return div.innerHTML;
     }
+
     function telClean(n) {
-      return n.replace(/[^+\d]/g, "");
+      return String(n).replace(/[^+\d]/g, "");
     }
+
+    // Riconosce cellulari italiani (+39 3... oppure 3... 9-10 cifre) per abilitare WhatsApp
+    function waNumber(n) {
+      const digits = String(n).replace(/\D/g, "");
+      if (digits.startsWith("393") && digits.length >= 11 && digits.length <= 13) return digits;
+      if (digits.startsWith("3") && digits.length >= 9 && digits.length <= 10) return "39" + digits;
+      return "";
+    }
+
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 1800);
     }
+
     function copyText(txt) {
       navigator.clipboard.writeText(txt).then(() => showToast("Copiato: " + txt));
     }
 
     function render() {
       const q = search.value.trim().toLowerCase();
-      const filtered = ITEMS.filter(i => {
-        if (activeCat !== "TUTTI" && i.cat !== activeCat) return false;
-        if (!q) return true;
-        return (i.title + " " + i.sub + " " + i.phones.join(" ")).toLowerCase().includes(q);
-      });
+      const filtered = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (activeCat !== "TUTTI" && item.cat !== activeCat) return false;
+          if (!q) return true;
+          return (item.title + " " + (item.sub || "") + " " + (item.phones || []).join(" ")).toLowerCase().includes(q);
+        });
 
-      grid.innerHTML = filtered.map(i => `
+      grid.innerHTML = filtered.map(({ item, idx }) => `
         <article class="card">
           <div class="card-top">
             <div>
-              <div class="card-title">${esc(i.title)}</div>
-              <div class="card-sub">${esc(i.sub)}</div>
+              <div class="card-title">${esc(item.title)}</div>
+              <div class="card-sub">${esc(item.sub || "")}</div>
             </div>
-            <span class="badge ${i.badgeClass}">${esc(i.badge)}</span>
+            <span class="badge ${item.badgeClass || badgeClassForCat(item.cat)}">${esc(item.badge || item.cat)}</span>
           </div>
-          ${i.phones.length ? `
+          ${(item.phones || []).length ? `
           <div class="actions">
-            ${i.phones.map(ph => `
-              <a class="act-btn call" href="tel:${esc(telClean(ph))}">Chiama ${esc(ph)}</a>
-              <button class="act-btn" type="button" onclick="copyText('${esc(ph)}')">Copia</button>
-            `).join("")}
+            ${item.phones.map(ph => {
+              const wa = waNumber(ph);
+              return `
+                <div class="phone-row">
+                  <a class="act-btn call" href="tel:${esc(telClean(ph))}">Chiama ${esc(ph)}</a>
+                  ${wa ? `<a class="act-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
+                  <button class="act-btn" type="button" onclick="copyText('${esc(ph)}')">Copia</button>
+                </div>
+              `;
+            }).join("")}
           </div>` : ""}
+          <div class="card-footer">
+            <button class="mini-btn" type="button" onclick="openEdit(${idx})">Modifica</button>
+            <button class="mini-btn del" type="button" onclick="deleteItem(${idx})">Elimina</button>
+          </div>
         </article>
       `).join("") || `<p style="color:var(--muted);font-size:13px;">Nessun contatto trovato.</p>`;
     }
+
+    function openEdit(idx) {
+      const isNew = idx === -1;
+      document.getElementById("modalTitle").textContent = isNew ? "Nuovo Contatto ICE" : "Modifica Contatto ICE";
+      document.getElementById("editIndex").value = String(idx);
+      const item = isNew ? { title: "", sub: "", cat: "RESCHIO", badge: "", phones: [] } : items[idx];
+      document.getElementById("fTitle").value = item.title || "";
+      document.getElementById("fSub").value = item.sub || "";
+      document.getElementById("fCat").value = item.cat || "RESCHIO";
+      document.getElementById("fBadge").value = item.badge || "";
+      document.getElementById("fPhones").value = (item.phones || []).join(", ");
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function deleteItem(idx) {
+      if (!confirm("Eliminare questo contatto da ICE-RESCHIO?")) return;
+      items.splice(idx, 1);
+      saveItems();
+      render();
+      showToast("Contatto eliminato");
+    }
+
+    editForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("editIndex").value, 10);
+      const cat = document.getElementById("fCat").value;
+      const obj = {
+        cat,
+        badge: document.getElementById("fBadge").value.trim() || cat,
+        badgeClass: badgeClassForCat(cat),
+        title: document.getElementById("fTitle").value.trim(),
+        sub: document.getElementById("fSub").value.trim(),
+        phones: document.getElementById("fPhones").value.split(",").map(s => s.trim()).filter(Boolean)
+      };
+      if (idx === -1) {
+        items.push(obj);
+        showToast("Contatto aggiunto");
+      } else {
+        items[idx] = obj;
+        showToast("Contatto aggiornato");
+      }
+      saveItems();
+      render();
+      closeModal();
+    });
+
+    document.getElementById("btnNew").addEventListener("click", () => openEdit(-1));
+    document.getElementById("btnCancel").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ice_reschio_contatti.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("JSON esportato");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Ripristinare i 20 contatti originali e annullare le modifiche locali?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      items = loadItems();
+      render();
+      showToast("Dati originali ripristinati");
+    });
 
     document.querySelectorAll(".pill").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -392,6 +659,7 @@
         render();
       });
     });
+
     search.addEventListener("input", render);
     render();
   </script>
