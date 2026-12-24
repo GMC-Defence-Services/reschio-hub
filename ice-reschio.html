@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICE-RESCHIO — Protocollo Emergenze</title>
+  <style>
+    :root {
+      --bg: #141414;
+      --header-bg: #1e1e1e;
+      --surface: #262626;
+      --surface-alt: #1b1b1b;
+      --border: #383838;
+      --text: #f9f9f9;
+      --muted: #a3a3a3;
+      --accent: #ee001f;
+      --accent-hover: #c9001a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header {
+      height: 64px;
+      background: var(--header-bg);
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-logo { height: 28px; display: block; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: #303030; }
+
+    main {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 20px; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: var(--muted); }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .q-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+    .q-btn:hover { background: var(--accent-hover); }
+    .q-btn.alt { background: #2c2c2c; border: 1px solid var(--accent); }
+    .q-btn.alt:hover { background: #383838; }
+    .q-btn .num { font-size: 20px; line-height: 1.1; }
+    .q-btn .lbl { font-size: 11px; opacity: 0.9; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .gps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .gps-info h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: #ff6b7d; margin-bottom: 4px; }
+    .gps-coords { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--text); }
+    .gps-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .search-box {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #333;
+      color: #e5e5e5;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--accent); color: #fff; }
+    .badge-blue { background: #1e3a5f; color: #93c5fd; }
+    .badge-green { background: #14532d; color: #86efac; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .act-btn {
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      background: #1b1b1b;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .act-btn:hover { background: #2f2f2f; border-color: #555; }
+    .act-btn.call { border-color: var(--accent); }
+
+    .note-panel {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .note-panel h3 { font-size: 13px; color: var(--text); text-transform: uppercase; margin-bottom: 6px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141414;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 20px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html"><img src="./assets/gmc_standard_dark.png" alt="GMC Defence" class="header-logo"></a>
+      <a href="./index.html" class="btn-ghost">← Reschio Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>ICE-RESCHIO — Protocollo Emergenze</h1>
+      <p>Castello di Reschio • Numeri prioritari, presidi medici, forze dell'ordine, reperibilità GMC e Direzione.</p>
+    </section>
+
+    <section class="quick-grid" aria-label="Chiamate di emergenza prioritarie">
+      <a class="q-btn" href="tel:112">
+        <span class="num">112</span>
+        <span class="lbl">NUE Unico</span>
+      </a>
+      <a class="q-btn" href="tel:118">
+        <span class="num">118</span>
+        <span class="lbl">Sanitaria</span>
+      </a>
+      <a class="q-btn alt" href="tel:803116">
+        <span class="num">803 116</span>
+        <span class="lbl">Soccorso Strad.</span>
+      </a>
+    </section>
+
+    <section class="gps-card">
+      <div class="gps-info">
+        <h2>Coordinate GPS Elisoccorso</h2>
+        <div class="gps-coords">43°16'42.6"N 12°12'01.5"E  |  43.278500, 12.200417</div>
+      </div>
+      <div class="gps-actions">
+        <button class="act-btn" type="button" onclick="copyText('43.278500, 12.200417')">Copia GPS</button>
+        <a class="act-btn call" href="https://goo.gl/maps/xXXtp5rx7RxuGtpX7" target="_blank" rel="noopener noreferrer">Apri Maps ↗</a>
+      </div>
+    </section>
+
+    <input id="search" class="search-box" type="search" placeholder="Cerca presidio, nome, ruolo o numero..." />
+
+    <div id="pills" class="pills">
+      <button class="pill active" data-cat="TUTTI">Tutti</button>
+      <button class="pill" data-cat="MEDICO">Ospedali & Guardia</button>
+      <button class="pill" data-cat="FFOO">Forze dell'Ordine</button>
+      <button class="pill" data-cat="GMC">GMC Defence</button>
+      <button class="pill" data-cat="RESCHIO">Reschio & Manutenzione</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <section class="note-panel">
+      <h3>Integrazioni operative (da completare per singolo turno/ospite)</h3>
+      <p><strong>Dati Personali & Medici:</strong> Gruppo sanguigno • Allergie farmaci/alimenti • Patologie croniche • Contatti ICE personali.</p>
+      <p style="margin-top:6px;"><strong>Punti di Raccolta:</strong> Indicare i punti di raduno sicuri in caso di evacuazione per incendio o calamità.</p>
+    </section>
+  </main>
+
+  <footer>GMC Defence Services S.r.l. • Protocollo Emergenze Castello di Reschio</footer>
+  <div id="toast" class="toast">Copiato negli appunti</div>
+
+  <script>
+    const ITEMS = [
+      // MEDICO
+      { cat: "MEDICO", badge: "H24", badgeClass: "badge-red", title: "Ospedale Umbertide (H24)", sub: "Presidio Ospedaliero", phones: ["075 9422111"] },
+      { cat: "MEDICO", badge: "MEDICO", badgeClass: "badge-red", title: "Guardia Medica Umbertide", sub: "Continuità Assistenziale", phones: ["075 8939904"] },
+      { cat: "MEDICO", badge: "OSPEDALE", badgeClass: "badge-red", title: "Ospedale Perugia", sub: "Azienda Ospedaliera", phones: ["075 5781"] },
+      { cat: "MEDICO", badge: "OSPEDALE", badgeClass: "badge-red", title: "Ospedale Careggi Firenze", sub: "Azienda Ospedaliero-Universitaria", phones: ["055 794111"] },
+
+      // FFOO
+      { cat: "FFOO", badge: "FFOO", badgeClass: "badge-blue", title: "Polizia di Stato (Questura Perugia)", sub: "Pubblica Sicurezza", phones: ["075 50621"] },
+      { cat: "FFOO", badge: "VVF", badgeClass: "badge-blue", title: "Vigili del Fuoco (Tavarnelle AR)", sub: "Emergenza incendi e soccorso tecnico", phones: ["115", "0575 612929"] },
+      { cat: "FFOO", badge: "FORESTALE", badgeClass: "badge-blue", title: "Guardia Forestale (Perugia)", sub: "Emergenza ambientale / incendi", phones: ["1515", "075 5045652"] },
+
+      // GMC
+      { cat: "GMC", badge: "HQ", badgeClass: "badge-green", title: "Ufficio Roma — GMC Defence", sub: "GMC Defence Services S.r.l.", phones: ["06 550631", "06 90274022"] },
+      { cat: "GMC", badge: "CEO", badgeClass: "badge-green", title: "Giuseppe Mastronardi", sub: "CEO & Senior Security Manager", phones: ["+39 349 2909931"] },
+      { cat: "GMC", badge: "RESP", badgeClass: "badge-green", title: "Alessandro D'Orsi", sub: "Responsabile Servizio / Personale", phones: ["+39 392 2095994"] },
+      { cat: "GMC", badge: "RESP", badgeClass: "badge-green", title: "Emanuele Lollobrigida", sub: "Responsabile Servizio / Personale", phones: ["+39 329 8393547"] },
+
+      // RESCHIO & MANUTENZIONE
+      { cat: "RESCHIO", badge: "GM", badgeClass: "", title: "Pietro Cristofani", sub: "General Manager Reschio", phones: ["+39 320 9322488", "+39 349 9357077"] },
+      { cat: "RESCHIO", badge: "HOUSES", badgeClass: "", title: "Nadia Schicchi", sub: "Director of Houses", phones: ["+39 335 6946935"] },
+      { cat: "RESCHIO", badge: "HOUSES", badgeClass: "", title: "Sara Rocco", sub: "Executive Houses Manager", phones: ["+39 335 6371183"] },
+      { cat: "RESCHIO", badge: "HOUSES", badgeClass: "", title: "Wirginia Czekanska", sub: "Houses Manager", phones: ["+39 366 6787704"] },
+      { cat: "RESCHIO", badge: "HOUSES", badgeClass: "", title: "Eugene Lewis", sub: "Houses Manager", phones: ["+39 335 7489798"] },
+      { cat: "RESCHIO", badge: "HOUSES", badgeClass: "", title: "Sara Pampaloni", sub: "Houses Manager", phones: ["+39 335 7925413"] },
+      { cat: "RESCHIO", badge: "INTERNO", badgeClass: "", title: "Manutenzione (Michele / Mirco)", sub: "Interno telefonico struttura: Int. 900", phones: [] },
+      { cat: "RESCHIO", badge: "IMPIANTI", badgeClass: "", title: "Assistenza Ascensori (Schindler)", sub: "Numero verde emergenza ascensori", phones: ["800 834060"] },
+      { cat: "RESCHIO", badge: "NOTA", badgeClass: "", title: "Emergenza Elettrica / Idrica", sub: "Contattare FRONT-DESK per reperibilità", phones: [] }
+    ];
+
+    let activeCat = "TUTTI";
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const toast = document.getElementById("toast");
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+    }
+    function telClean(n) {
+      return n.replace(/[^+\d]/g, "");
+    }
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast("Copiato: " + txt));
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = ITEMS.filter(i => {
+        if (activeCat !== "TUTTI" && i.cat !== activeCat) return false;
+        if (!q) return true;
+        return (i.title + " " + i.sub + " " + i.phones.join(" ")).toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.map(i => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${esc(i.title)}</div>
+              <div class="card-sub">${esc(i.sub)}</div>
+            </div>
+            <span class="badge ${i.badgeClass}">${esc(i.badge)}</span>
+          </div>
+          ${i.phones.length ? `
+          <div class="actions">
+            ${i.phones.map(ph => `
+              <a class="act-btn call" href="tel:${esc(telClean(ph))}">Chiama ${esc(ph)}</a>
+              <button class="act-btn" type="button" onclick="copyText('${esc(ph)}')">Copia</button>
+            `).join("")}
+          </div>` : ""}
+        </article>
+      `).join("") || `<p style="color:var(--muted);font-size:13px;">Nessun contatto trovato.</p>`;
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
