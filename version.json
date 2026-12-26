@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.3",
-  "note": "Aggiunta card autonoma Posizione DAE (7 defibrillatori AED) in reschio-hub."
+  "version": "2026-12-26.4",
+  "note": "Aggiunta Mappa Tattica Interattiva cifrata AES-256 e offline-ready (zone, casali, sbarre, idranti, generatori, telecamere)."
 }

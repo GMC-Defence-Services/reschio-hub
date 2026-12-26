@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <title>Reschio — Mappa Tattica</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --gmc-red: #ee001f;
+      --gmc-dark: #1e1e1e;
+      --gmc-surface: #262626;
+      --gmc-border: #383838;
+      --gmc-light: #f9f9f9;
+      --gmc-muted: #b3b3b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--gmc-dark);
+      color: var(--gmc-light);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header.topbar {
+      background: #262626;
+      border-bottom: 1px solid #383838;
+      height: 64px;
+      min-height: 64px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 1000;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    header.topbar img { height: 26px; width: auto; display: block; object-fit: contain; }
+    header.topbar h1 { font-size: 15px; font-weight: 700; color: #f9f9f9; line-height: 1.2; }
+    header.topbar .sub { font-size: 11px; color: #b3b3b3; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .hdr-btn {
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: transparent; border: 1px solid #3a3a3a; color: #f9f9f9;
+      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .hdr-btn:hover { border-color: var(--gmc-red); }
+
+    #loginScreen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border);
+      border-left: 4px solid var(--gmc-red);
+      border-radius: 12px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .login-card h2 { font-size: 18px; font-weight: 800; }
+    .login-card p { font-size: 13px; color: var(--gmc-muted); line-height: 1.45; }
+    .login-input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    .login-input:focus { border-color: var(--gmc-red); }
+    .login-btn {
+      width: 100%;
+      background: var(--gmc-red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-err { font-size: 12.5px; color: #ff6b7d; min-height: 18px; }
+
+    #appScreen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .controls {
+      background: #1e1e1e;
+      border-bottom: 1px solid #333;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 900;
+    }
+    .search-row { display: flex; gap: 6px; }
+    .search-input {
+      flex: 1;
+      background: #262626;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gmc-red); }
+    .icon-btn {
+      background: #262626;
+      border: 1px solid #3a3a3a;
+      color: #fff;
+      border-radius: 8px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .icon-btn.active { border-color: var(--gmc-red); color: #ff6b7d; }
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      background: #262626;
+      border: 1px solid #3a3a3a;
+      color: #b3b3b3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill.active { background: var(--gmc-red); border-color: var(--gmc-red); color: #fff; }
+    #map { flex: 1; width: 100%; background: #161616; }
+
+    .leaflet-popup-content-wrapper {
+      background: #262626;
+      color: #f9f9f9;
+      border: 1px solid #444;
+      border-left: 3px solid #ee001f;
+      border-radius: 8px;
+    }
+    .leaflet-popup-tip { background: #262626; }
+    .pop-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .pop-layer { font-size: 11px; color: #b3b3b3; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .pop-coords { font-family: ui-monospace, monospace; font-size: 11.5px; color: #d4d4d4; margin-bottom: 8px; }
+    .pop-actions { display: flex; gap: 6px; }
+    .pop-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: #333;
+      border: 1px solid #4a4a4a;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pop-btn.primary { background: #ee001f; border-color: #ee001f; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-left">
+      <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" onerror="this.style.display='none'" />
+      <div>
+        <h1>MAPPA TATTICA</h1>
+        <div class="sub">Castello di Reschio · Offline-Ready</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="lockBtn" class="hdr-btn" style="display:none;">Blocca</button>
+      <a href="./index.html" class="hdr-btn">← Reschio Hub</a>
+    </div>
+  </header>
+
+  <section id="loginScreen">
+    <div class="login-card">
+      <h2>Accesso Riservato</h2>
+      <p>Archivio cifrato AES-256-GCM (casali, sbarre, idranti, generatori e telecamere). I dati vengono decifrati solo in memoria e restano disponibili anche offline.</p>
+      <input id="pwInput" class="login-input" type="password" placeholder="PIN / Password mappa" autocomplete="current-password" />
+      <button id="unlockBtn" class="login-btn">Sblocca Mappa</button>
+      <div id="loginErr" class="login-err"></div>
+    </div>
+  </section>
+
+  <section id="appScreen">
+    <div class="controls">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Cerca W9, Idrante, Sbarra, Telecamera..." autocomplete="off" />
+        <button id="gpsBtn" class="icon-btn">GPS</button>
+        <button id="baseBtn" class="icon-btn">Sat</button>
+      </div>
+      <div class="pills" id="layerPills">
+        <button class="pill active" data-layer="ZONE">Zone</button>
+        <button class="pill active" data-layer="CASALI">Casali</button>
+        <button class="pill active" data-layer="SBARRE">Sbarre</button>
+        <button class="pill active" data-layer="IDRANTI">Idranti</button>
+        <button class="pill active" data-layer="GENERATORI">Generatori</button>
+        <button class="pill active" data-layer="TELECAMERE">Telecamere</button>
+      </div>
+    </div>
+    <div id="map"></div>
+  </section>
+
+  <script src="./mappa-data.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw-mappa.js").catch(() => {});
+    }
+
+    const ZONE_COLORS = {
+      "WHITE ZONE": "#d4d4d8",
+      "GREEN ZONE": "#22c55e",
+      "BLUE ZONE": "#3b82f6",
+      "RED ZONE": "#ef4444",
+      "YELLOW ZONE": "#facc15"
+    };
+    const INFRA_COLORS = {
+      "SBARRE": "#f97316",
+      "IDRANTI": "#ef4444",
+      "GENERATORI": "#06b6d4",
+      "TELECAMERE": "#a855f7"
+    };
+
+    let map = null;
+    let baseMode = "dark";
+    let baseLayers = {};
+    let layerGroups = {};
+    let allPoints = [];
+    let userMarker = null;
+
+    function esc(str) {
+      const d = document.createElement("div");
+      d.textContent = str == null ? "" : String(str);
+      return d.innerHTML;
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    async function decryptData(password) {
+      const enc = window.MAPPA_ENCRYPTED;
+      if (!enc) throw new Error("Archivio cifrato mancante.");
+      const pwKey = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64ToBytes(enc.salt), iterations: enc.iter, hash: "SHA-256" },
+        pwKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(enc.iv) },
+        key,
+        b64ToBytes(enc.data)
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function groupKey(rawLayer) {
+      const u = rawLayer.toUpperCase();
+      if (u.includes("SBARRE")) return "SBARRE";
+      if (u.includes("IDRANTI")) return "IDRANTI";
+      if (u.includes("GENERATORI")) return "GENERATORI";
+      if (u.includes("TELECAMERE")) return "TELECAMERE";
+      return "CASALI";
+    }
+
+    function initMap(features) {
+      if (map) { map.remove(); map = null; }
+      map = L.map("map", { zoomControl: true }).setView([43.2669, 12.2000], 14);
+
+      baseLayers.dark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        attribution: "© CartoDB © OSM"
+      }).addTo(map);
+      baseLayers.sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        attribution: "© Esri"
+      });
+
+      layerGroups = {
+        ZONE: L.layerGroup().addTo(map),
+        CASALI: L.layerGroup().addTo(map),
+        SBARRE: L.layerGroup().addTo(map),
+        IDRANTI: L.layerGroup().addTo(map),
+        GENERATORI: L.layerGroup().addTo(map),
+        TELECAMERE: L.layerGroup().addTo(map)
+      };
+      allPoints = [];
+
+      features.forEach(f => {
+        if (f.type === "poly") {
+          const color = ZONE_COLORS[f.layer.toUpperCase()] || "#9ca3af";
+          L.polygon(f.coords, {
+            color,
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.14
+          }).bindTooltip(esc(f.name), { sticky: true }).addTo(layerGroups.ZONE);
+        } else if (f.type === "point") {
+          const gKey = groupKey(f.layer);
+          const color = gKey === "CASALI" ? (ZONE_COLORS[f.layer.toUpperCase()] || "#f9f9f9") : (INFRA_COLORS[gKey] || "#fff");
+          const coordsStr = `${f.lat.toFixed(6)}, ${f.lon.toFixed(6)}`;
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}`;
+          const popupHtml = `
+            <div class="pop-title">${esc(f.name)}</div>
+            <div class="pop-layer">${esc(f.layer.replace(".csv", ""))}</div>
+            <div class="pop-coords">${esc(coordsStr)}</div>
+            <div class="pop-actions">
+              <a class="pop-btn primary" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Naviga</a>
+              <button class="pop-btn" type="button" data-gps="${esc(coordsStr)}">Copia GPS</button>
+            </div>
+          `;
+          const marker = L.circleMarker([f.lat, f.lon], {
+            radius: gKey === "TELECAMERE" ? 6 : 7,
+            color: "#111",
+            weight: 1.5,
+            fillColor: color,
+            fillOpacity: 0.95
+          }).bindPopup(popupHtml);
+          marker.addTo(layerGroups[gKey]);
+          allPoints.push({ name: f.name, layer: f.layer, gKey, lat: f.lat, lon: f.lon, marker });
+        }
+      });
+
+      map.on("popupopen", e => {
+        const btn = e.popup.getElement()?.querySelector("[data-gps]");
+        if (!btn) return;
+        btn.onclick = () => {
+          navigator.clipboard.writeText(btn.getAttribute("data-gps")).then(() => {
+            btn.textContent = "Copiato!";
+            setTimeout(() => { btn.textContent = "Copia GPS"; }, 1200);
+          });
+        };
+      });
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", async () => {
+      const pw = document.getElementById("pwInput").value.trim();
+      const err = document.getElementById("loginErr");
+      err.textContent = "Decifratura in corso...";
+      try {
+        const data = await decryptData(pw);
+        err.textContent = "";
+        document.getElementById("pwInput").value = "";
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("appScreen").style.display = "flex";
+        document.getElementById("lockBtn").style.display = "inline-flex";
+        initMap(data);
+        setTimeout(() => map.invalidateSize(), 150);
+      } catch (e) {
+        err.textContent = "PIN / Password non valida o archivio non leggibile.";
+      }
+    });
+
+    document.getElementById("pwInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("unlockBtn").click();
+    });
+
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      if (map) { map.remove(); map = null; }
+      allPoints = [];
+      document.getElementById("appScreen").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("lockBtn").style.display = "none";
+    });
+
+    document.getElementById("layerPills").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn || !map) return;
+      const key = btn.getAttribute("data-layer");
+      btn.classList.toggle("active");
+      if (btn.classList.contains("active")) {
+        layerGroups[key].addTo(map);
+      } else {
+        map.removeLayer(layerGroups[key]);
+      }
+    });
+
+    document.getElementById("baseBtn").addEventListener("click", e => {
+      if (!map) return;
+      if (baseMode === "dark") {
+        map.removeLayer(baseLayers.dark);
+        baseLayers.sat.addTo(map);
+        baseMode = "sat";
+        e.target.textContent = "Dark";
+      } else {
+        map.removeLayer(baseLayers.sat);
+        baseLayers.dark.addTo(map);
+        baseMode = "dark";
+        e.target.textContent = "Sat";
+      }
+    });
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!map || !navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(pos => {
+        const ll = [pos.coords.latitude, pos.coords.longitude];
+        if (userMarker) map.removeLayer(userMarker);
+        userMarker = L.circleMarker(ll, {
+          radius: 8,
+          color: "#fff",
+          weight: 2,
+          fillColor: "#2563eb",
+          fillOpacity: 1
+        }).bindPopup("La tua posizione attuale").addTo(map);
+        map.setView(ll, 16);
+      }, () => {}, { enableHighAccuracy: true, timeout: 8000 });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q || !map) return;
+      const hit = allPoints.find(p => p.name.toLowerCase().includes(q) || p.layer.toLowerCase().includes(q));
+      if (hit) {
+        if (!map.hasLayer(layerGroups[hit.gKey])) layerGroups[hit.gKey].addTo(map);
+        map.setView([hit.lat, hit.lon], 16);
+        hit.marker.openPopup();
+      }
+    });
+  </script>
+</body>
+</html>
