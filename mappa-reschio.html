@@ -157,6 +157,7 @@
     }
     .pill.active { background: var(--gmc-red); border-color: var(--gmc-red); color: #fff; }
     #map { flex: 1; width: 100%; background: #161616; }
+    .osm-dark-tiles { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%); }
 
     .leaflet-popup-content-wrapper {
       background: #262626;
@@ -309,9 +310,10 @@
       if (map) { map.remove(); map = null; }
       map = L.map("map", { zoomControl: true }).setView([43.2669, 12.2000], 14);
 
-      baseLayers.dark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      baseLayers.dark = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
-        attribution: "© CartoDB © OSM"
+        className: "osm-dark-tiles",
+        attribution: "© OpenStreetMap"
       }).addTo(map);
       baseLayers.sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 19,

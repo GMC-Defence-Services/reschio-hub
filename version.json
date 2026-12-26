@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.4",
-  "note": "Aggiunta Mappa Tattica Interattiva cifrata AES-256 e offline-ready (zone, casali, sbarre, idranti, generatori, telecamere)."
+  "version": "2026-12-26.5",
+  "note": "Fix sfondo Mappa Tattica: sostituito CartoDB con OpenStreetMap dark (no API key)."
 }
