@@ -27,7 +27,6 @@
       flex-direction: column;
     }
 
-    /* === UNIFIED RESCHIO HEADER (64px pixel-locked) === */
     header.topbar {
       background: #262626;
       border-bottom: 1px solid #383838;
@@ -40,78 +39,32 @@
       gap: 12px;
       width: 100%;
     }
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    header.topbar img {
-      height: 28px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-    header.topbar h1 {
-      font-size: 16px;
-      line-height: 1.2;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #f9f9f9;
-    }
-    header.topbar .sub {
-      font-size: 11px;
-      line-height: 1.2;
-      color: #b3b3b3;
-      margin-top: 2px;
-    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    header.topbar img { height: 28px; width: auto; display: block; object-fit: contain; }
+    header.topbar h1 { font-size: 16px; line-height: 1.2; font-weight: 700; letter-spacing: 0.4px; color: #f9f9f9; }
+    header.topbar .sub { font-size: 11px; line-height: 1.2; color: #b3b3b3; margin-top: 2px; }
     .back-link {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: transparent;
-      border: 1px solid #3a3a3a;
-      color: #f9f9f9;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid #3a3a3a; color: #f9f9f9;
+      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap;
     }
     .back-link:hover { border-color: var(--gmc-red); }
 
     .container {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 20px 14px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      flex: 1 0 auto;
+      width: 100%; max-width: 480px; margin: 0 auto; padding: 20px 14px 40px;
+      display: flex; flex-direction: column; gap: 20px; flex: 1 0 auto;
     }
 
     .hero {
       background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
-      border: 1px solid var(--gmc-border);
-      border-top: 4px solid var(--gmc-red);
-      border-radius: 12px;
-      padding: 20px 16px;
-      text-align: center;
+      border: 1px solid var(--gmc-border); border-top: 4px solid var(--gmc-red);
+      border-radius: 12px; padding: 20px 16px; text-align: center;
     }
 
     .hero-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gmc-red);
-      background: rgba(238, 0, 31, 0.12);
-      border: 1px solid rgba(238, 0, 31, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gmc-red); background: rgba(238, 0, 31, 0.12);
+      border: 1px solid rgba(238, 0, 31, 0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
     }
 
     .hero h2 { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.25; color: var(--gmc-light); margin-bottom: 6px; }
@@ -130,12 +83,9 @@
     }
 
     .card {
-      background: var(--gmc-surface);
-      border: 1px solid var(--gmc-border);
-      border-left: 4px solid var(--gmc-red);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex; flex-direction: column; gap: 8px;
+      background: var(--gmc-surface); border: 1px solid var(--gmc-border);
+      border-left: 4px solid var(--gmc-red); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
 
     .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -154,41 +104,26 @@
     .badge-gray { background: rgba(255, 255, 255, 0.08); color: var(--gmc-light); border: 1px solid rgba(255, 255, 255, 0.18); }
 
     .alert-box {
-      background: rgba(238, 0, 31, 0.1);
-      border: 1px solid rgba(238, 0, 31, 0.45);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--gmc-light);
+      background: rgba(238, 0, 31, 0.1); border: 1px solid rgba(238, 0, 31, 0.45);
+      border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--gmc-light);
     }
     .alert-box strong { color: #ff6b7d; }
 
     footer {
-      margin-top: auto;
-      background: #262626;
-      border-top: 1px solid #383838;
-      color: #b3b3b3;
-      text-align: center;
-      padding: 14px 18px;
-      font-size: 12px;
+      margin-top: auto; background: #262626; border-top: 1px solid #383838;
+      color: #b3b3b3; text-align: center; padding: 14px 18px; font-size: 12px;
     }
-  
-/* === DESKTOP RESPONSIVE & TYPOGRAPHY (+1-2px) === */
-@media (min-width: 768px) {
-  .container {
-    max-width: 1000px !important;
-    padding: 28px 24px 52px !important;
-    gap: 24px !important;
-  }
-  .hero h2 { font-size: 24px !important; }
-  .hero p { font-size: 15px !important; }
-  .section-title { font-size: 16px !important; }
-  .card { padding: 18px 20px !important; }
-  .card-title { font-size: 17px !important; }
-  .card p, .card li { font-size: 15px !important; line-height: 1.6 !important; }
-  .alert-box { font-size: 14.5px !important; padding: 15px 18px !important; }
-}
 
+    @media (min-width: 768px) {
+      .container { max-width: 1000px !important; padding: 28px 24px 52px !important; gap: 24px !important; }
+      .hero h2 { font-size: 24px !important; }
+      .hero p { font-size: 15px !important; }
+      .section-title { font-size: 16px !important; }
+      .card { padding: 18px 20px !important; }
+      .card-title { font-size: 17px !important; }
+      .card p, .card li { font-size: 15px !important; line-height: 1.6 !important; }
+      .alert-box { font-size: 14.5px !important; padding: 15px 18px !important; }
+    }
   </style>
 </head>
 <body>
@@ -207,25 +142,45 @@
     <section class="hero">
       <div class="hero-tag">GMC Defence Services • Guida Operatori</div>
       <h2>RESCHIO HUB — GUIDA RAPIDA</h2>
-      <p>Come usare Controllo Targhe, Codici Allarme, Credenziali Gate House, Master Contact List e Codici Carrabili durante il turno</p>
+      <p>Come usare ICE-RESCHIO, Controllo Targhe, Codici Allarme, Credenziali Gate House, Master Contact List, Codici Carrabili e Segnalazioni durante il turno</p>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">1</span>Cos'è Reschio Hub</h2>
+      <h2 class="section-title"><span class="section-num">1</span>Cos'è Reschio Hub & NDA</h2>
       <div class="card">
-        <p>Ciao! <strong>Reschio Hub</strong> è il tuo spazio di lavoro digitale per gestire il turno in modo più rapido e ordinato, direttamente dal telefono o dal tablet.</p>
-        <p>È uno strumento pensato per aiutarti sul campo, ma <strong>usarlo correttamente è una tua responsabilità</strong>: qui dentro ci sono <strong>dati sensibili e riservati</strong> della tenuta che non devono mai essere divulgati, fotografati o condivisi all'esterno.</p>
-        <p>Contiamo sulla tua attenzione e professionalità per tenerlo sempre al sicuro.</p>
+        <p><strong>Reschio Hub</strong> è lo spazio di lavoro digitale per gestire il turno in modo rapido e ordinato dal telefono o dal tablet.</p>
+        <p>Contiene <strong>dati sensibili e riservati</strong> della tenuta che non devono mai essere divulgati, fotografati o condivisi all'esterno.</p>
+        <p>Sopra le card della home è sempre disponibile il banner collassabile <strong>NDA Reschio 2027</strong> (<em>solo consultazione</em>: la copia cartacea da firmare va ritirata e sottoscritta in Gate House prima del primo turno).</p>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">2</span>Controllo Targhe</h2>
+      <h2 class="section-title"><span class="section-num">2</span>ICE-RESCHIO (Emergenze)</h2>
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Protocollo emergenze e contatti rapidi</div>
+            <div class="card-code">ice-reschio.html • 2ª card in home</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-red">EMERGENZA</span>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Quick Call immediato:</strong> pulsanti diretti per <code>112</code>, <code>118</code> e <code>803 116</code>.</li>
+          <li><strong>Coordinate GPS elisoccorso:</strong> <code>43°16'42.6"N 12°12'01.5"E</code> (<code>43.278500, 12.200417</code>) con link diretto Google Maps e tasto <strong>Copia</strong>.</li>
+          <li><strong>20 contatti di emergenza</strong> con filtri pill, tasto WhatsApp automatico sui numeri mobili italiani e possibilità di gestione/esportazione locale.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">3</span>Controllo Targhe</h2>
       <article class="card">
         <div class="card-header">
           <div>
             <div class="card-title">Come verificare un veicolo</div>
-            <div class="card-code">Parcheggio -3 e accessi in tenuta</div>
+            <div class="card-code">924 record • 559 Attivi · 31 Sospesi · 334 Revocati · 27 Parcheggio -3</div>
           </div>
           <div class="badges">
             <span class="badge badge-green">OFFLINE</span>
@@ -234,15 +189,15 @@
         <ol>
           <li>Apri <strong>Reschio — Controllo Targhe</strong> dalla home di Reschio Hub.</li>
           <li>Inserisci le tue <strong>credenziali operatore</strong> e premi <strong>Sblocca Archivio</strong>.</li>
-          <li>Scrivi il tuo <strong>cognome</strong> nel campo <em>Cognome operatore di turno</em> per sbloccare la barra di ricerca (obbligatorio per attivare il controllo).</li>
-          <li>Nella barra di ricerca digita almeno <strong>3 caratteri</strong> (puoi cercare per <strong>targa</strong>, <strong>cognome / nominativo</strong> del proprietario oppure <strong>numero di bollino</strong>).</li>
-          <li>Controlla il risultato e l'eventuale abilitazione al <strong>Parcheggio -3</strong>. Se non hai segnale, lo strumento funziona comunque <strong>senza connessione</strong> dopo la prima apertura.</li>
+          <li>Scrivi il tuo <strong>cognome</strong> nel campo <em>Cognome operatore di turno</em> per sbloccare la barra di ricerca.</li>
+          <li>Digita almeno <strong>3 caratteri</strong> (targa, cognome/nominativo oppure numero di bollino).</li>
+          <li>Controlla l'esito e l'eventuale abilitazione al <strong>Parcheggio -3</strong>. Dopo la prima apertura funziona anche <strong>senza connessione</strong>.</li>
         </ol>
       </article>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">3</span>Codici Allarme</h2>
+      <h2 class="section-title"><span class="section-num">4</span>Codici Allarme</h2>
       <article class="card">
         <div class="card-header">
           <div>
@@ -254,94 +209,108 @@
           </div>
         </div>
         <ol>
-          <li><strong>1° passaggio (Informazioni rapide):</strong> apri <strong>Reschio — Codici Allarme</strong> ed entra con le credenziali di sito (<code>GateHouse</code>). Potrai subito cercare la struttura e leggere <strong>posizione della tastiera</strong>, gestione e note operative.</li>
-          <li><strong>2° passaggio (Sblocco del codice):</strong> se ti serve davvero il codice numerico, inserisci le tue credenziali di accesso e scrivi il tuo <strong>cognome</strong> (obbligatorio per gli operatori).</li>
-          <li>Il codice resterà visibile sullo schermo per <strong>20 secondi</strong>, poi si richiuderà automaticamente per sicurezza.</li>
+          <li><strong>1° passaggio (Informazioni rapide):</strong> accedi con <code>GateHouse</code> e password di sito per consultare subito <strong>posizione tastiera</strong>, gestione e note operative.</li>
+          <li><strong>2° passaggio (Sblocco del codice):</strong> inserisci le tue credenziali personali e scrivi il tuo <strong>cognome</strong> (obbligatorio per gli operatori).</li>
+          <li>Il codice resta visibile per <strong>20 secondi</strong>, poi si richiude automaticamente per sicurezza.</li>
         </ol>
       </article>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">4</span>Credenziali Gate House</h2>
+      <h2 class="section-title"><span class="section-num">5</span>Credenziali Gate House</h2>
       <article class="card">
         <div class="card-header">
           <div>
             <div class="card-title">Archivio account operativi PC</div>
-            <div class="card-code">PC Principale Reschio e Laptop GMC</div>
+            <div class="card-code">17 servizi • PC Principale Reschio e Laptop GMC</div>
           </div>
           <div class="badges">
             <span class="badge badge-red">SUPERVISORI</span>
           </div>
         </div>
         <ol>
-          <li>Apri <strong>Reschio — Credenziali Gate House</strong> dalla home di Reschio Hub.</li>
-          <li>Inserisci il <strong>PIN Supervisore</strong> e premi <strong>Sblocca Archivio</strong> (dati cifrati AES-256).</li>
-          <li>Usa i filtri <strong>Tutti</strong>, <strong>PC Principale Reschio</strong> e <strong>Laptop GMC</strong> oppure la barra di ricerca per trovare rapidamente il servizio.</li>
-          <li>Utilizza i pulsanti <strong>Mostra / Nascondi</strong> e <strong>Copia</strong> per account, dominio e password senza trascriverli.</li>
-          <li>Al termine premi sempre <strong>Blocca</strong> in alto a destra per azzerare i dati decifrati dalla schermata.</li>
+          <li>Apri <strong>Reschio — Credenziali Gate House</strong> e inserisci il <strong>PIN Supervisore</strong>.</li>
+          <li>Usa i filtri <strong>Tutti</strong>, <strong>PC Principale Reschio</strong> e <strong>Laptop GMC</strong> oppure la barra di ricerca.</li>
+          <li>Usa <strong>Mostra / Nascondi</strong> e <strong>Copia</strong> senza trascrivere le password.</li>
+          <li>Al termine premi sempre <strong>Blocca</strong> in alto a destra.</li>
         </ol>
       </article>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">5</span>Master Contact List</h2>
+      <h2 class="section-title"><span class="section-num">6</span>Master Contact List</h2>
       <article class="card">
         <div class="card-header">
           <div>
             <div class="card-title">Rubrica operativa Castello di Reschio</div>
-            <div class="card-code">183 contatti · Famiglia Bolza, Direzione, Team e House Owners</div>
+            <div class="card-code">183 contatti · 8 categorie</div>
           </div>
           <div class="badges">
             <span class="badge badge-red">LOGIN</span>
           </div>
         </div>
         <ol>
-          <li>Apri <strong>Reschio — Master Contact List</strong> dalla home di Reschio Hub.</li>
-          <li>Accedi con <strong>Username</strong> (<code>gatehouse</code>) e <strong>password di sito</strong> (oppure account supervisore).</li>
-          <li>Usa le <strong>pill in alto</strong> per filtrare per reparto oppure la barra di ricerca per nominativo, ruolo, interno o email.</li>
-          <li>Utilizza i tasti rapidi sulle card per <strong>Chiama</strong>, <strong>WhatsApp</strong> (cellulari IT), <strong>Email</strong> e <strong>Copia</strong> numero.</li>
-          <li>Per aggiornare la rubrica in tempo reale, usa <strong>+ Nuovo</strong>, <strong>Modifica</strong> o <strong>Elimina</strong>.</li>
+          <li>Accedi con <code>gatehouse</code> e password di sito (oppure account supervisore).</li>
+          <li>Filtra per reparto con le <strong>pill in alto</strong> o cerca per nominativo, ruolo, interno o email.</li>
+          <li>Usa i tasti rapidi <strong>Chiama</strong>, <strong>WhatsApp</strong>, <strong>Email</strong> e <strong>Copia</strong>.</li>
         </ol>
       </article>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">6</span>Codici Carrabili</h2>
+      <h2 class="section-title"><span class="section-num">7</span>Codici Carrabili</h2>
       <article class="card">
         <div class="card-header">
           <div>
             <div class="card-title">Accessi cancelli automatici, sbarre e lucchetti</div>
-            <div class="card-code">28 varchi mappati · Sintassi tastiera e combinazioni</div>
+            <div class="card-code">28 varchi mappati • 27 cancelli + Sbarra Vallaccia 574</div>
           </div>
           <div class="badges">
             <span class="badge badge-red">LOGIN</span>
           </div>
         </div>
         <ol>
-          <li>Apri <strong>Reschio — Codici Carrabili</strong> dalla home di Reschio Hub.</li>
-          <li>Accedi con <strong>Username</strong> (<code>gatehouse</code>) e <strong>password di sito</strong> (livello Cancello 1).</li>
-          <li>Usa la barra di ricerca (es. <code>W9</code>, <code>Abate</code>, <code>Sbarra</code>) o i filtri <strong>TUTTI</strong>, <strong>CON CODICE</strong>, <strong>CANCELLI</strong> e <strong>SBARRE</strong>.</li>
-          <li>Premi <strong>Copia</strong> per copiare rapidamente il codice o la combinazione senza trascriverli.</li>
-          <li>Per sbarre e lucchetti a combinazione verifica sempre il riposizionamento del lucchetto dopo il transito.</li>
+          <li>Accedi con <code>gatehouse</code> e password di sito.</li>
+          <li>Usa la barra di ricerca o i filtri <strong>TUTTI</strong>, <strong>CON CODICE</strong>, <strong>CANCELLI</strong> e <strong>SBARRE</strong>.</li>
+          <li>Premi <strong>Copia</strong> per il codice e verifica sempre il riposizionamento del lucchetto dopo il transito.</li>
         </ol>
       </article>
     </section>
 
     <section class="section">
-      <h2 class="section-title"><span class="section-num">7</span>Tracciabilità e Sicurezza</h2>
+      <h2 class="section-title"><span class="section-num">8</span>Segnalazioni, Guasti e Smarrimenti</h2>
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Modulo ClickUp dedicato RESCHIO</div>
+            <div class="card-code">Apertura in nuova scheda</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-gray">CLICKUP</span>
+          </div>
+        </div>
+        <ul>
+          <li>Usa la card dedicata in home per inviare segnalazioni su dotazioni, postazione e <strong>vetture di servizio</strong> (tramite targa o ID mezzo).</li>
+          <li><strong>Importante:</strong> il modulo non sostituisce l'allerta telefonica immediata al referente di turno in caso di urgenza.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">9</span>Tracciabilità, Aggiornamenti e Sicurezza</h2>
       <div class="alert-box">
-        <strong>Ogni controllo viene registrato:</strong> ad ogni ricerca o visualizzazione di targhe e codici allarme, il sistema salva automaticamente il <strong>nominativo di chi ha effettuato il controllo</strong>, la struttura consultata e data/ora dell'operazione.
+        <strong>Ogni controllo viene registrato:</strong> ad ogni ricerca o visualizzazione di targhe e codici allarme, il sistema salva automaticamente il <strong>nominativo dell'operatore</strong>, la struttura consultata e data/ora.
       </div>
       <div class="card">
         <ul>
+          <li><strong>Banner aggiornamento in-app:</strong> quando viene rilasciata una modifica appare un toast in alto a destra con il pulsante <strong>Aggiorna ora</strong> (controllo automatico all'apertura, al ritorno sull'app e ogni 15 minuti).</li>
           <li><strong>Non fotografare lo schermo:</strong> non salvare codici allarme o targhe su carta, screenshot o chat WhatsApp.</li>
-          <li><strong>Usa solo il tuo account:</strong> non lasciare mai la sessione aperta e non cedere le tue credenziali ad altri colleghi.</li>
-          <li><strong>Rientro rapido:</strong> usa il tasto <strong>← Reschio Hub</strong> in alto a destra per tornare alla schermata principale.</li>
-          <li><strong>In caso di problemi:</strong> se un dato non risulta aggiornato o hai dubbi, contatta subito il Supervisor di turno o la Centrale Operativa.</li>
+          <li><strong>Usa solo il tuo account:</strong> non lasciare la sessione aperta e non cedere le credenziali.</li>
+          <li><strong>Rientro rapido:</strong> usa <strong>← Reschio Hub</strong> in alto a destra per tornare alla schermata principale.</li>
         </ul>
       </div>
     </section>
-</main>
+  </main>
 
   <footer>
     GMC Defence Services S.r.l. • Guida Operativa Reschio Hub • Dicembre 2026
