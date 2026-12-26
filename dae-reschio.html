@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <title>Reschio — Posizione DAE (7 AED)</title>
+  <style>
+    :root {
+      --gmc-red: #ee001f;
+      --gmc-dark: #1e1e1e;
+      --gmc-surface: #262626;
+      --gmc-border: #383838;
+      --gmc-light: #f9f9f9;
+      --gmc-muted: #b3b3b3;
+      --gmc-green: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--gmc-dark);
+      color: var(--gmc-light);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.topbar {
+      background: #262626;
+      border-bottom: 1px solid #383838;
+      height: 64px;
+      min-height: 64px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    header.topbar img { height: 28px; width: auto; display: block; object-fit: contain; }
+    header.topbar h1 { font-size: 16px; line-height: 1.2; font-weight: 700; letter-spacing: 0.4px; color: #f9f9f9; }
+    header.topbar .sub { font-size: 11px; line-height: 1.2; color: #b3b3b3; margin-top: 2px; }
+    .back-link {
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid #3a3a3a; color: #f9f9f9;
+      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .back-link:hover { border-color: var(--gmc-red); }
+
+    .container {
+      width: 100%; max-width: 480px; margin: 0 auto; padding: 18px 14px 40px;
+      display: flex; flex-direction: column; gap: 16px; flex: 1 0 auto;
+    }
+
+    .emergency-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .call-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--gmc-red); color: #fff; text-decoration: none;
+      font-size: 14px; font-weight: 800; letter-spacing: 0.03em;
+      padding: 12px; border-radius: 10px; border: none;
+    }
+    .call-btn.secondary { background: #333; border: 1px solid #4a4a4a; }
+
+    .info-banner {
+      background: rgba(238, 0, 31, 0.08);
+      border: 1px solid rgba(238, 0, 31, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #e5e5e5;
+    }
+    .info-banner strong { color: #ff6b7d; }
+
+    .search-box {
+      width: 100%;
+      background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border);
+      border-radius: 10px;
+      color: var(--gmc-light);
+      padding: 11px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--gmc-red); }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border);
+      color: var(--gmc-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--gmc-red);
+      border-color: var(--gmc-red);
+      color: #fff;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border);
+      border-left: 4px solid var(--gmc-red);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 700; color: var(--gmc-light); }
+    .badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 3px 7px; border-radius: 5px;
+      background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4);
+      white-space: nowrap;
+    }
+    .card-desc { font-size: 13.5px; color: #e0e0e0; }
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+    .copy-btn {
+      background: #333;
+      border: 1px solid #4a4a4a;
+      color: #f9f9f9;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--gmc-red); }
+    .copy-btn.copied {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--gmc-green);
+      color: #4ade80;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--gmc-muted);
+      font-size: 13.5px;
+      padding: 20px;
+      background: var(--gmc-surface);
+      border: 1px dashed var(--gmc-border);
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: auto;
+      background: #262626;
+      border-top: 1px solid #383838;
+      color: #b3b3b3;
+      text-align: center;
+      padding: 14px 18px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .container { max-width: 1000px; padding: 26px 24px 48px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card-title { font-size: 16.5px; }
+      .card-desc { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-left">
+      <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" onerror="this.style.display='none'" />
+      <div>
+        <h1>POSIZIONE DAE</h1>
+        <div class="sub">7 Defibrillatori (AED) · Castello di Reschio</div>
+      </div>
+    </div>
+    <a href="./index.html" class="back-link">← Reschio Hub</a>
+  </header>
+
+  <main class="container">
+    <div class="emergency-bar">
+      <a href="tel:112" class="call-btn">Chiama 112 (NUE)</a>
+      <a href="tel:118" class="call-btn secondary">Chiama 118</a>
+    </div>
+
+    <div class="info-banner">
+      <strong>7 dispositivi AED</strong> censiti in tenuta (monitoraggio a cura di Patrol). Nessun login richiesto per la consultazione rapida in emergenza.
+    </div>
+
+    <input id="searchInput" class="search-box" type="search" placeholder="Cerca area o punto di riferimento (es. Castello, Scuderie, Tabaccaia)..." autocomplete="off" />
+
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-cat="TUTTI">Tutti (7)</button>
+      <button class="pill" data-cat="CASTELLO">Castello</button>
+      <button class="pill" data-cat="SCUDERIE">Scuderie</button>
+      <button class="pill" data-cat="UFFICI / STAFF">Uffici / Staff</button>
+      <button class="pill" data-cat="ESTERNI">Esterni</button>
+    </div>
+
+    <div class="grid" id="daeGrid"></div>
+  </main>
+
+  <footer>
+    GMC Defence Services S.r.l. • Posizione DAE Reschio • Dicembre 2026
+  </footer>
+
+  <script>
+    const DAE_ITEMS = [
+      { id: "ristorante", area: "Ristorante", cat: "CASTELLO", pos: "Sul retro, adiacente cucine." },
+      { id: "scuderie", area: "Scuderie Nuove", cat: "SCUDERIE", pos: "Sul retro, adiacente porta d'accesso posteriore lato sx." },
+      { id: "castello", area: "Castello", cat: "CASTELLO", pos: "All'interno del corridoio di servizio, nei pressi della porta d'accesso alla voliera." },
+      { id: "tabaccaia", area: "Tabaccaia", cat: "UFFICI / STAFF", pos: "Parte posteriore, parcheggio dipendenti." },
+      { id: "staff-house", area: "Staff House", cat: "UFFICI / STAFF", pos: "Alla sx dell'uscita di emergenza, di fronte all'ingresso principale." },
+      { id: "bar-torrino", area: "Bar Torrino", cat: "ESTERNI", pos: "Alla dx della porta del magazzino giardinieri, sotto al Bar Torrino." },
+      { id: "palestra", area: "Palestra", cat: "ESTERNI", pos: "Alla dx dell'ingresso principale." }
+    ];
+
+    let activeCat = "TUTTI";
+    const grid = document.getElementById("daeGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function esc(str) {
+      const div = document.createElement("div");
+      div.textContent = str == null ? "" : String(str);
+      return div.innerHTML;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = DAE_ITEMS.filter(item => {
+        const matchCat = activeCat === "TUTTI" || item.cat === activeCat;
+        const matchQ = !q || item.area.toLowerCase().includes(q) || item.pos.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">Nessun defibrillatore trovato per la ricerca corrente.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">${esc(item.area)}</div>
+            <span class="badge">${esc(item.cat)}</span>
+          </div>
+          <div class="card-desc">${esc(item.pos)}</div>
+          <div class="card-actions">
+            <button type="button" class="copy-btn" data-copy="DAE ${esc(item.area)}: ${esc(item.pos)}">Copia posizione</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const text = btn.getAttribute("data-copy");
+          navigator.clipboard.writeText(text).then(() => {
+            const old = btn.textContent;
+            btn.textContent = "Copiato!";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = old;
+              btn.classList.remove("copied");
+            }, 1500);
+          });
+        });
+      });
+    }
+
+    document.getElementById("filterPills").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.getAttribute("data-cat");
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
