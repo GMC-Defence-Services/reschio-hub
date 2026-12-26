@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.5",
-  "note": "Fix sfondo Mappa Tattica: sostituito CartoDB con OpenStreetMap dark (no API key)."
+  "version": "2026-12-26.6",
+  "note": "Aggiornamento cache Service Worker Mappa Tattica (reschio-mappa-v2)."
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "reschio-mappa-v1";
+const CACHE_NAME = "reschio-mappa-v2";
 const ASSETS = [
   "./mappa-reschio.html",
   "./mappa-data.js",
