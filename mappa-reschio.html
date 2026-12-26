@@ -52,139 +52,114 @@
     .hdr-btn:hover { border-color: var(--gmc-red); }
 
     #loginScreen {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--gmc-surface);
-      border: 1px solid var(--gmc-border);
-      border-left: 4px solid var(--gmc-red);
-      border-radius: 12px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%; max-width: 420px; background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border); border-left: 4px solid var(--gmc-red);
+      border-radius: 12px; padding: 24px 20px; display: flex; flex-direction: column; gap: 14px;
     }
     .login-card h2 { font-size: 18px; font-weight: 800; }
     .login-card p { font-size: 13px; color: var(--gmc-muted); line-height: 1.45; }
     .login-input {
-      width: 100%;
-      background: #1a1a1a;
-      border: 1px solid #444;
-      border-radius: 8px;
-      padding: 12px 14px;
-      color: #fff;
-      font-size: 15px;
-      outline: none;
+      width: 100%; background: #1a1a1a; border: 1px solid #444; border-radius: 8px;
+      padding: 12px 14px; color: #fff; font-size: 15px; outline: none;
     }
     .login-input:focus { border-color: var(--gmc-red); }
     .login-btn {
-      width: 100%;
-      background: var(--gmc-red);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; background: var(--gmc-red); color: #fff; border: none; border-radius: 8px;
+      padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .login-err { font-size: 12.5px; color: #ff6b7d; min-height: 18px; }
 
-    #appScreen {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      min-height: 0;
-    }
+    #appScreen { display: none; flex: 1; flex-direction: column; min-height: 0; }
     .controls {
-      background: #1e1e1e;
-      border-bottom: 1px solid #333;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 900;
+      background: #1e1e1e; border-bottom: 1px solid #333; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 8px; z-index: 950; position: relative;
     }
-    .search-row { display: flex; gap: 6px; }
+    .search-row { display: flex; gap: 6px; position: relative; }
+    .search-wrap { flex: 1; position: relative; }
     .search-input {
-      flex: 1;
-      background: #262626;
-      border: 1px solid #3a3a3a;
-      border-radius: 8px;
-      color: #fff;
-      padding: 8px 12px;
-      font-size: 13.5px;
-      outline: none;
+      width: 100%; background: #262626; border: 1px solid #3a3a3a; border-radius: 8px;
+      color: #fff; padding: 8px 12px; font-size: 13.5px; outline: none;
     }
     .search-input:focus { border-color: var(--gmc-red); }
+    .search-results {
+      display: none; position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px;
+      background: #222; border: 1px solid #444; border-radius: 8px;
+      max-height: 240px; overflow-y: auto; z-index: 1200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .search-item {
+      padding: 9px 12px; border-bottom: 1px solid #333; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: #2e2e2e; }
+    .search-item small { color: #b3b3b3; font-size: 11px; text-transform: uppercase; white-space: nowrap; }
+
     .icon-btn {
-      background: #262626;
-      border: 1px solid #3a3a3a;
-      color: #fff;
-      border-radius: 8px;
-      padding: 0 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+      background: #262626; border: 1px solid #3a3a3a; color: #fff; border-radius: 8px;
+      padding: 0 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .icon-btn.active { border-color: var(--gmc-red); color: #ff6b7d; }
+    .icon-btn.vvff { background: rgba(238,0,31,0.16); border-color: var(--gmc-red); color: #ff6b7d; }
+
     .pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
     }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
-      background: #262626;
-      border: 1px solid #3a3a3a;
-      color: #b3b3b3;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: #262626; border: 1px solid #3a3a3a; color: #b3b3b3;
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .pill.active { background: var(--gmc-red); border-color: var(--gmc-red); color: #fff; }
+    .pill.util { background: #1a1a1a; color: #d4d4d4; border-style: dashed; }
+
     #map { flex: 1; width: 100%; background: #161616; }
     .osm-dark-tiles { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%); }
 
+    .mk-casale {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(22,22,22,0.92); color: #fff;
+      border: 2px solid var(--zc, #d4d4d8); border-radius: 6px;
+      padding: 2px 5px; font-size: 10.5px; font-weight: 800;
+      white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      transform: translate(-50%, -50%);
+    }
+    .mk-full { display: none; font-weight: 600; font-size: 10px; color: #e5e5e5; }
+    #map.zoom-detail .mk-full { display: inline; }
+
+    .mk-infra {
+      width: 22px; height: 22px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; color: #fff;
+      border: 1.5px solid #111; box-shadow: 0 2px 5px rgba(0,0,0,0.65);
+    }
+    .mk-sbarre { background: #ea580c; }
+    .mk-idranti { background: #dc2626; border-radius: 999px; }
+    .mk-generatori { background: #0891b2; }
+    .mk-telecamere { background: #9333ea; width: 20px; height: 20px; font-size: 10px; }
+
     .leaflet-popup-content-wrapper {
-      background: #262626;
-      color: #f9f9f9;
-      border: 1px solid #444;
-      border-left: 3px solid #ee001f;
-      border-radius: 8px;
+      background: #262626; color: #f9f9f9; border: 1px solid #444;
+      border-left: 3px solid #ee001f; border-radius: 8px;
     }
     .leaflet-popup-tip { background: #262626; }
     .pop-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-    .pop-layer { font-size: 11px; color: #b3b3b3; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .pop-layer { font-size: 11px; color: #b3b3b3; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
     .pop-coords { font-family: ui-monospace, monospace; font-size: 11.5px; color: #d4d4d4; margin-bottom: 8px; }
-    .pop-actions { display: flex; gap: 6px; }
+    .pop-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .pop-btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      background: #333;
-      border: 1px solid #4a4a4a;
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+      flex: 1; text-align: center; text-decoration: none;
+      background: #333; border: 1px solid #4a4a4a; color: #fff;
+      font-size: 11.5px; font-weight: 600; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+      white-space: nowrap;
     }
     .pop-btn.primary { background: #ee001f; border-color: #ee001f; }
+    .pop-btn.link { width: 100%; flex-basis: 100%; background: #1e1e1e; border-color: #555; }
   </style>
 </head>
 <body>
@@ -215,17 +190,23 @@
   <section id="appScreen">
     <div class="controls">
       <div class="search-row">
-        <input id="searchInput" class="search-input" type="search" placeholder="Cerca W9, Idrante, Sbarra, Telecamera..." autocomplete="off" />
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="Cerca W9, Tisciano, Sbarra, Idrante..." autocomplete="off" />
+          <div id="searchResults" class="search-results"></div>
+        </div>
+        <button id="vvffBtn" class="icon-btn vvff" title="Mostra solo Zone, Idranti e Sbarre">VV.FF.</button>
         <button id="gpsBtn" class="icon-btn">GPS</button>
         <button id="baseBtn" class="icon-btn">Sat</button>
       </div>
       <div class="pills" id="layerPills">
         <button class="pill active" data-layer="ZONE">Zone</button>
-        <button class="pill active" data-layer="CASALI">Casali</button>
-        <button class="pill active" data-layer="SBARRE">Sbarre</button>
-        <button class="pill active" data-layer="IDRANTI">Idranti</button>
-        <button class="pill active" data-layer="GENERATORI">Generatori</button>
-        <button class="pill active" data-layer="TELECAMERE">Telecamere</button>
+        <button class="pill active" data-layer="CASALI">Casali <span id="cnt-CASALI"></span></button>
+        <button class="pill active" data-layer="SBARRE">Sbarre <span id="cnt-SBARRE"></span></button>
+        <button class="pill" data-layer="IDRANTI">Idranti <span id="cnt-IDRANTI"></span></button>
+        <button class="pill" data-layer="GENERATORI">Gen <span id="cnt-GENERATORI"></span></button>
+        <button class="pill" data-layer="TELECAMERE">Cam <span id="cnt-TELECAMERE"></span></button>
+        <button class="pill util" data-action="all">Tutti</button>
+        <button class="pill util" data-action="none">Nessuno</button>
       </div>
     </div>
     <div id="map"></div>
@@ -245,12 +226,7 @@
       "RED ZONE": "#ef4444",
       "YELLOW ZONE": "#facc15"
     };
-    const INFRA_COLORS = {
-      "SBARRE": "#f97316",
-      "IDRANTI": "#ef4444",
-      "GENERATORI": "#06b6d4",
-      "TELECAMERE": "#a855f7"
-    };
+    const DEFAULT_ACTIVE = new Set(["ZONE", "CASALI", "SBARRE"]);
 
     let map = null;
     let baseMode = "dark";
@@ -276,23 +252,14 @@
       const enc = window.MAPPA_ENCRYPTED;
       if (!enc) throw new Error("Archivio cifrato mancante.");
       const pwKey = await crypto.subtle.importKey(
-        "raw",
-        new TextEncoder().encode(password),
-        "PBKDF2",
-        false,
-        ["deriveKey"]
+        "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]
       );
       const key = await crypto.subtle.deriveKey(
         { name: "PBKDF2", salt: b64ToBytes(enc.salt), iterations: enc.iter, hash: "SHA-256" },
-        pwKey,
-        { name: "AES-GCM", length: 256 },
-        false,
-        ["decrypt"]
+        pwKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
       );
       const plain = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: b64ToBytes(enc.iv) },
-        key,
-        b64ToBytes(enc.data)
+        { name: "AES-GCM", iv: b64ToBytes(enc.iv) }, key, b64ToBytes(enc.data)
       );
       return JSON.parse(new TextDecoder().decode(plain));
     }
@@ -304,6 +271,33 @@
       if (u.includes("GENERATORI")) return "GENERATORI";
       if (u.includes("TELECAMERE")) return "TELECAMERE";
       return "CASALI";
+    }
+
+    function splitCasaleName(name) {
+      const idx = name.indexOf(" - ");
+      if (idx > 0 && idx <= 5) {
+        return { code: name.slice(0, idx).trim(), rest: name.slice(idx + 3).trim() };
+      }
+      return { code: name.slice(0, 6), rest: "" };
+    }
+
+    function setLayerActive(key, active) {
+      const btn = document.querySelector(`.pill[data-layer="${key}"]`);
+      if (!map || !layerGroups[key]) return;
+      if (active) {
+        layerGroups[key].addTo(map);
+        if (btn) btn.classList.add("active");
+      } else {
+        map.removeLayer(layerGroups[key]);
+        if (btn) btn.classList.remove("active");
+      }
+    }
+
+    function updateZoomClass() {
+      if (!map) return;
+      const el = document.getElementById("map");
+      if (map.getZoom() >= 16) el.classList.add("zoom-detail");
+      else el.classList.remove("zoom-detail");
     }
 
     function initMap(features) {
@@ -321,29 +315,35 @@
       });
 
       layerGroups = {
-        ZONE: L.layerGroup().addTo(map),
-        CASALI: L.layerGroup().addTo(map),
-        SBARRE: L.layerGroup().addTo(map),
-        IDRANTI: L.layerGroup().addTo(map),
-        GENERATORI: L.layerGroup().addTo(map),
-        TELECAMERE: L.layerGroup().addTo(map)
+        ZONE: L.layerGroup(),
+        CASALI: L.layerGroup(),
+        SBARRE: L.layerGroup(),
+        IDRANTI: L.layerGroup(),
+        GENERATORI: L.layerGroup(),
+        TELECAMERE: L.layerGroup()
       };
+      const counts = { CASALI: 0, SBARRE: 0, IDRANTI: 0, GENERATORI: 0, TELECAMERE: 0 };
       allPoints = [];
 
       features.forEach(f => {
         if (f.type === "poly") {
           const color = ZONE_COLORS[f.layer.toUpperCase()] || "#9ca3af";
           L.polygon(f.coords, {
-            color,
-            weight: 2,
-            fillColor: color,
-            fillOpacity: 0.14
+            color, weight: 2, fillColor: color, fillOpacity: 0.14
           }).bindTooltip(esc(f.name), { sticky: true }).addTo(layerGroups.ZONE);
         } else if (f.type === "point") {
           const gKey = groupKey(f.layer);
-          const color = gKey === "CASALI" ? (ZONE_COLORS[f.layer.toUpperCase()] || "#f9f9f9") : (INFRA_COLORS[gKey] || "#fff");
+          counts[gKey] = (counts[gKey] || 0) + 1;
           const coordsStr = `${f.lat.toFixed(6)}, ${f.lon.toFixed(6)}`;
           const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}`;
+
+          let extraLink = "";
+          if (gKey === "SBARRE") {
+            extraLink = `<a class="pop-btn link" href="https://gmc-defence-services.github.io/reschio-carrabili/" target="_blank" rel="noopener noreferrer">Apri in Codici Carrabili →</a>`;
+          } else if (gKey === "CASALI") {
+            extraLink = `<a class="pop-btn link" href="https://gmc-defence-services.github.io/reschio-allarmi/" target="_blank" rel="noopener noreferrer">Apri in Codici Allarme →</a>`;
+          }
+
           const popupHtml = `
             <div class="pop-title">${esc(f.name)}</div>
             <div class="pop-layer">${esc(f.layer.replace(".csv", ""))}</div>
@@ -351,19 +351,48 @@
             <div class="pop-actions">
               <a class="pop-btn primary" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Naviga</a>
               <button class="pop-btn" type="button" data-gps="${esc(coordsStr)}">Copia GPS</button>
+              ${extraLink}
             </div>
           `;
-          const marker = L.circleMarker([f.lat, f.lon], {
-            radius: gKey === "TELECAMERE" ? 6 : 7,
-            color: "#111",
-            weight: 1.5,
-            fillColor: color,
-            fillOpacity: 0.95
-          }).bindPopup(popupHtml);
-          marker.addTo(layerGroups[gKey]);
+
+          let marker;
+          if (gKey === "CASALI") {
+            const zc = ZONE_COLORS[f.layer.toUpperCase()] || "#d4d4d8";
+            const { code, rest } = splitCasaleName(f.name);
+            const html = `<div class="mk-casale" style="--zc:${zc}"><span>${esc(code)}</span>${rest ? `<span class="mk-full">${esc(rest)}</span>` : ""}</div>`;
+            marker = L.marker([f.lat, f.lon], {
+              icon: L.divIcon({ className: "", html, iconSize: [0, 0], iconAnchor: [0, 0] })
+            });
+          } else {
+            const cfg = {
+              SBARRE: { cls: "mk-sbarre", lbl: "S" },
+              IDRANTI: { cls: "mk-idranti", lbl: "I" },
+              GENERATORI: { cls: "mk-generatori", lbl: "G" },
+              TELECAMERE: { cls: "mk-telecamere", lbl: "T" }
+            }[gKey];
+            marker = L.marker([f.lat, f.lon], {
+              icon: L.divIcon({
+                className: "",
+                html: `<div class="mk-infra ${cfg.cls}">${cfg.lbl}</div>`,
+                iconSize: [22, 22],
+                iconAnchor: [11, 11]
+              })
+            }).bindTooltip(esc(f.name), { direction: "top", offset: [0, -10] });
+          }
+
+          marker.bindPopup(popupHtml).addTo(layerGroups[gKey]);
           allPoints.push({ name: f.name, layer: f.layer, gKey, lat: f.lat, lon: f.lon, marker });
         }
       });
+
+      Object.keys(counts).forEach(k => {
+        const el = document.getElementById(`cnt-${k}`);
+        if (el) el.textContent = `(${counts[k]})`;
+      });
+
+      Object.keys(layerGroups).forEach(k => setLayerActive(k, DEFAULT_ACTIVE.has(k)));
+      map.on("zoomend", updateZoomClass);
+      updateZoomClass();
 
       map.on("popupopen", e => {
         const btn = e.popup.getElement()?.querySelector("[data-gps]");
@@ -410,13 +439,23 @@
     document.getElementById("layerPills").addEventListener("click", e => {
       const btn = e.target.closest(".pill");
       if (!btn || !map) return;
-      const key = btn.getAttribute("data-layer");
-      btn.classList.toggle("active");
-      if (btn.classList.contains("active")) {
-        layerGroups[key].addTo(map);
-      } else {
-        map.removeLayer(layerGroups[key]);
+      const action = btn.getAttribute("data-action");
+      if (action === "all") {
+        Object.keys(layerGroups).forEach(k => setLayerActive(k, true));
+        return;
       }
+      if (action === "none") {
+        Object.keys(layerGroups).forEach(k => setLayerActive(k, false));
+        return;
+      }
+      const key = btn.getAttribute("data-layer");
+      setLayerActive(key, !btn.classList.contains("active"));
+    });
+
+    document.getElementById("vvffBtn").addEventListener("click", () => {
+      if (!map) return;
+      const on = new Set(["ZONE", "IDRANTI", "SBARRE"]);
+      Object.keys(layerGroups).forEach(k => setLayerActive(k, on.has(k)));
     });
 
     document.getElementById("baseBtn").addEventListener("click", e => {
@@ -440,25 +479,49 @@
         const ll = [pos.coords.latitude, pos.coords.longitude];
         if (userMarker) map.removeLayer(userMarker);
         userMarker = L.circleMarker(ll, {
-          radius: 8,
-          color: "#fff",
-          weight: 2,
-          fillColor: "#2563eb",
-          fillOpacity: 1
+          radius: 8, color: "#fff", weight: 2, fillColor: "#2563eb", fillOpacity: 1
         }).bindPopup("La tua posizione attuale").addTo(map);
         map.setView(ll, 16);
       }, () => {}, { enableHighAccuracy: true, timeout: 8000 });
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
-      if (!q || !map) return;
-      const hit = allPoints.find(p => p.name.toLowerCase().includes(q) || p.layer.toLowerCase().includes(q));
-      if (hit) {
-        if (!map.hasLayer(layerGroups[hit.gKey])) layerGroups[hit.gKey].addTo(map);
-        map.setView([hit.lat, hit.lon], 16);
-        hit.marker.openPopup();
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q || !map) {
+        searchResults.style.display = "none";
+        searchResults.innerHTML = "";
+        return;
       }
+      const hits = allPoints.filter(p => p.name.toLowerCase().includes(q) || p.layer.toLowerCase().includes(q)).slice(0, 12);
+      if (!hits.length) {
+        searchResults.innerHTML = '<div class="search-item"><span>Nessun risultato</span></div>';
+        searchResults.style.display = "block";
+        return;
+      }
+      searchResults.innerHTML = hits.map((h, i) => `
+        <div class="search-item" data-idx="${i}">
+          <span>${esc(h.name)}</span>
+          <small>${esc(h.gKey)}</small>
+        </div>
+      `).join("");
+      searchResults.style.display = "block";
+      searchResults.querySelectorAll(".search-item[data-idx]").forEach(el => {
+        el.addEventListener("click", () => {
+          const hit = hits[Number(el.getAttribute("data-idx"))];
+          setLayerActive(hit.gKey, true);
+          map.setView([hit.lat, hit.lon], 17);
+          hit.marker.openPopup();
+          searchResults.style.display = "none";
+          searchInput.value = hit.name;
+        });
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrap")) searchResults.style.display = "none";
     });
   </script>
 </body>

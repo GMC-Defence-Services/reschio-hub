@@ -1,4 +1,4 @@
-const CACHE_NAME = "reschio-mappa-v2";
+const CACHE_NAME = "reschio-mappa-v3";
 const ASSETS = [
   "./mappa-reschio.html",
   "./mappa-data.js",
@@ -25,7 +25,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   const url = event.request.url;
-  if (url.includes("tile.openstreetmap.org") || url.includes("arcgisonline.com") || url.includes("basemaps.cartocdn.com")) {
+  if (url.includes("tile.openstreetmap.org") || url.includes("arcgisonline.com")) {
     return;
   }
   event.respondWith(

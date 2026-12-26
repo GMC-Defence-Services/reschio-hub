@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.6",
-  "note": "Aggiornamento cache Service Worker Mappa Tattica (reschio-mappa-v2)."
+  "version": "2026-12-26.7",
+  "note": "Upgrade Mappa Tattica: sigle casali, icone S/I/G/T, nomi su zoom, conteggi pill, VV.FF., tendina ricerca e link rapidi."
 }
