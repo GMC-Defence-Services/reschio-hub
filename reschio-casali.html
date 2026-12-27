@@ -520,7 +520,7 @@
         await signInWithEmailAndPassword(auth, document.getElementById("emailInp").value.trim(), document.getElementById("passInp").value);
         err.textContent = "";
       } catch (e) {
-        err.textContent = "Credenziali non valide o accesso non autorizzato.";
+        err.textContent = "Errore Firebase: " + (e.code || e.message);
       }
     });
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
