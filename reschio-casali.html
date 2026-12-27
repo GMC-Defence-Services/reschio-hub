@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <title>Reschio — Schede Casali</title>
+  <style>
+    :root {
+      --gmc-red: #ee001f;
+      --gmc-dark: #1e1e1e;
+      --gmc-surface: #262626;
+      --gmc-border: #383838;
+      --gmc-light: #f9f9f9;
+      --gmc-muted: #b3b3b3;
+      --gmc-green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--gmc-dark);
+      color: var(--gmc-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.topbar {
+      background: #262626; border-bottom: 1px solid #383838;
+      height: 64px; min-height: 64px; padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    header.topbar img { height: 26px; width: auto; object-fit: contain; }
+    header.topbar h1 { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    header.topbar .sub { font-size: 11px; color: var(--gmc-muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .hdr-btn {
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      background: transparent; border: 1px solid #3a3a3a; color: #f9f9f9;
+      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .hdr-btn:hover { border-color: var(--gmc-red); }
+
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; flex: 1; }
+
+    #loginScreen {
+      display: flex; align-items: center; justify-content: center; flex: 1; padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 440px; background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border); border-left: 4px solid var(--gmc-red);
+      border-radius: 12px; padding: 24px 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .login-card h2 { font-size: 18px; font-weight: 800; }
+    .login-card p { font-size: 13px; color: var(--gmc-muted); line-height: 1.45; }
+    .inp {
+      width: 100%; background: #1a1a1a; border: 1px solid #444; border-radius: 8px;
+      color: #fff; padding: 10px 12px; font-size: 14px; outline: none; font-family: inherit;
+    }
+    .inp:focus { border-color: var(--gmc-red); }
+    textarea.inp { min-height: 68px; resize: vertical; }
+    .btn {
+      background: #333; border: 1px solid #4a4a4a; color: #fff;
+      padding: 9px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn.primary { background: var(--gmc-red); border-color: var(--gmc-red); }
+    .btn.danger { background: rgba(238,0,31,0.12); border-color: #ee001f; color: #ff6b7d; }
+    .btn.sm { padding: 6px 10px; font-size: 12px; }
+    .err { font-size: 12.5px; color: #ff6b7d; min-height: 18px; }
+
+    #appScreen { display: none; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar .inp { flex: 1; min-width: 220px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pill {
+      background: var(--gmc-surface); border: 1px solid var(--gmc-border); color: var(--gmc-muted);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--gmc-red); border-color: var(--gmc-red); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; gap: 14px; } }
+    .card {
+      background: var(--gmc-surface); border: 1px solid var(--gmc-border);
+      border-left: 4px solid var(--gmc-red); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .code-tag {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+      background: #1a1a1a; border: 1px solid #444; color: #f9f9f9; white-space: nowrap;
+    }
+    .card-sub { font-size: 12.5px; color: var(--gmc-muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bdg {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 6px; border-radius: 4px; background: #1e1e1e; border: 1px solid #444; color: #d4d4d4;
+    }
+    .bdg.red { border-color: rgba(238,0,31,0.5); color: #ff6b7d; }
+    .bdg.green { border-color: rgba(34,197,94,0.45); color: #4ade80; }
+    .card-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 200; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      background: #222; border: 1px solid #444; border-top: 3px solid var(--gmc-red);
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid #383838; padding-bottom: 8px; }
+    .tab-btn {
+      background: #2b2b2b; border: 1px solid #3f3f3f; color: var(--gmc-muted);
+      padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--gmc-red); border-color: var(--gmc-red); color: #fff; }
+    .field-row {
+      background: #1b1b1b; border: 1px solid #333; border-radius: 8px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;
+    }
+    .field-lbl { font-size: 11px; color: var(--gmc-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field-val { font-size: 13.5px; color: #f5f5f5; white-space: pre-wrap; word-break: break-word; }
+    .inline-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 600px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+    .form-lbl { font-size: 11.5px; color: var(--gmc-muted); margin-bottom: 3px; display: block; }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; padding: 4px 0; }
+    .chk-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .empty { text-align: center; padding: 28px; color: var(--gmc-muted); background: var(--gmc-surface); border: 1px dashed var(--gmc-border); border-radius: 10px; }
+    footer { background: #262626; border-top: 1px solid #383838; color: var(--gmc-muted); text-align: center; padding: 14px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-left">
+      <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" onerror="this.style.display='none'" />
+      <div>
+        <h1>SCHEDE CASALI</h1>
+        <div class="sub">Castello di Reschio · Firestore Live</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="logoutBtn" class="hdr-btn" style="display:none;">Esci</button>
+      <a href="./index.html" class="hdr-btn">← Reschio Hub</a>
+    </div>
+  </header>
+
+  <section id="loginScreen">
+    <div class="login-card">
+      <h2>Accesso Riservato</h2>
+      <p>Schede operative dei casali in affitto (staff, Wi-Fi, impianti, antincendio). I codici allarme numerici restano centralizzati in <strong>Reschio Allarmi</strong>.</p>
+      <input id="emailInp" class="inp" type="email" placeholder="Email autorizzata" autocomplete="username" />
+      <input id="passInp" class="inp" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="loginBtn" class="btn primary">Accedi</button>
+      <div id="loginErr" class="err"></div>
+    </div>
+  </section>
+
+  <main id="appScreen" class="container">
+    <div class="toolbar">
+      <input id="searchInp" class="inp" type="search" placeholder="Cerca casale, sigla (W8, B8), proprietario, House Manager..." />
+      <button id="newBtn" class="btn primary">+ Nuovo Casale</button>
+      <button id="exportBtn" class="btn">Esporta JSON</button>
+      <label class="btn" style="cursor:pointer;">
+        Importa JSON
+        <input id="importInp" type="file" accept="application/json" style="display:none;" />
+      </label>
+    </div>
+
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-f="ALL">Tutti</button>
+      <button class="pill" data-f="ALARM">Con Allarme</button>
+      <button class="pill" data-f="POOL">Con Piscina</button>
+      <button class="pill" data-f="SV">SimonsVoss</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <div id="detailModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-hdr">
+        <div>
+          <h2 id="dmTitle" style="font-size:18px;"></h2>
+          <div id="dmSub" style="font-size:12px;color:#b3b3b3;"></div>
+        </div>
+        <button id="dmClose" class="hdr-btn">Chiudi</button>
+      </div>
+      <div class="tabs" id="dmTabs">
+        <button class="tab-btn active" data-t="contatti">1. Contatti & Staff</button>
+        <button class="tab-btn" data-t="accessi">2. Accessi & Wi-Fi</button>
+        <button class="tab-btn" data-t="sicurezza">3. Sicurezza</button>
+        <button class="tab-btn" data-t="impianti">4. Impianti</button>
+      </div>
+      <div id="dmBody"></div>
+      <div class="inline-actions" style="justify-content:space-between;">
+        <div class="inline-actions" style="margin-top:0;">
+          <a href="https://gmc-defence-services.github.io/reschio-allarmi/" target="_blank" rel="noopener noreferrer" class="btn sm">Apri in Codici Allarme →</a>
+          <a href="./mappa-reschio.html" class="btn sm">Apri in Mappa Tattica →</a>
+        </div>
+        <div class="inline-actions" style="margin-top:0;">
+          <button id="dmEdit" class="btn sm">Modifica</button>
+          <button id="dmDel" class="btn sm danger">Elimina</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal-bg">
+    <form id="editForm" class="modal">
+      <div class="modal-hdr">
+        <h2 id="emTitle" style="font-size:17px;">Nuovo Casale</h2>
+        <button type="button" id="emClose" class="hdr-btn">Annulla</button>
+      </div>
+      <input type="hidden" id="f_id" />
+      <div class="form-grid two">
+        <div><label class="form-lbl">Nome Casale *</label><input id="f_name" class="inp" required /></div>
+        <div><label class="form-lbl">Sigla Zona (es. W8, B8)</label><input id="f_code" class="inp" /></div>
+        <div><label class="form-lbl">Località / CAP</label><input id="f_loc" class="inp" /></div>
+        <div><label class="form-lbl">Proprietario</label><input id="f_owner" class="inp" /></div>
+        <div><label class="form-lbl">House Manager (Nome + Tel)</label><input id="f_hm" class="inp" /></div>
+        <div><label class="form-lbl">Supporto HM</label><input id="f_hm_sup" class="inp" /></div>
+        <div><label class="form-lbl">Maid</label><input id="f_maid" class="inp" /></div>
+        <div><label class="form-lbl">Giardiniere / Capo</label><input id="f_gardener" class="inp" /></div>
+        <div><label class="form-lbl">Elettricista</label><input id="f_elec_staff" class="inp" /></div>
+        <div><label class="form-lbl">Idraulico</label><input id="f_plumber" class="inp" /></div>
+      </div>
+      <div><label class="form-lbl">Telefoni fissi casale / altre note contatti</label><textarea id="f_phones" class="inp"></textarea></div>
+      <div class="chk-row">
+        <label><input type="checkbox" id="f_has_alarm" /> Con Allarme</label>
+        <label><input type="checkbox" id="f_has_pool" /> Con Piscina</label>
+        <label><input type="checkbox" id="f_has_sv" /> SimonsVoss</label>
+      </div>
+      <div class="form-grid two">
+        <div><label class="form-lbl">Wi-Fi (Provider / SSID / AP)</label><input id="f_wifi_info" class="inp" /></div>
+        <div><label class="form-lbl">Password Wi-Fi</label><input id="f_wifi_pass" class="inp" /></div>
+        <div><label class="form-lbl">TV / Audio / Sonos</label><input id="f_av" class="inp" /></div>
+        <div><label class="form-lbl">Cancello & Modalità uscita</label><input id="f_gate" class="inp" /></div>
+      </div>
+      <div class="form-grid two">
+        <div><label class="form-lbl">Impianto Allarme (tipo, provider, collegamento GH — NO codice numerico)</label><textarea id="f_alarm_info" class="inp"></textarea></div>
+        <div><label class="form-lbl">Posizione tastiera allarme</label><input id="f_alarm_keypad" class="inp" /></div>
+        <div><label class="form-lbl">Estintori (numero e ubicazione)</label><textarea id="f_extinguishers" class="inp"></textarea></div>
+        <div><label class="form-lbl">Cassaforte & Videosorveglianza</label><textarea id="f_safe_cctv" class="inp"></textarea></div>
+      </div>
+      <div class="form-grid two">
+        <div><label class="form-lbl">Riscaldamento / GPL / Caldaie</label><textarea id="f_heating" class="inp"></textarea></div>
+        <div><label class="form-lbl">Elettricità (provider, kW, quadri, generatore)</label><textarea id="f_power" class="inp"></textarea></div>
+        <div><label class="form-lbl">Acqua / Pozzo / Cisterne</label><textarea id="f_water" class="inp"></textarea></div>
+        <div><label class="form-lbl">Piscina / Hot Tub & Locali tecnici</label><textarea id="f_pool_tech" class="inp"></textarea></div>
+      </div>
+      <button type="submit" class="btn primary">Salva su Firestore</button>
+    </form>
+  </div>
+
+  <footer>GMC Defence Services S.r.l. • Schede Casali Reschio • Dicembre 2026</footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "REPLACE_API_KEY",
+      authDomain: "gmc-flash-briefing.firebaseapp.com",
+      projectId: "gmc-flash-briefing"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    const COL = "reschio_casali";
+    let items = [];
+    let unsub = null;
+    let activeFilter = "ALL";
+    let currentItem = null;
+    let currentTab = "contatti";
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s == null ? "" : String(s);
+      return d.innerHTML;
+    }
+
+    function extractPhone(text) {
+      if (!text) return "";
+      const m = String(text).match(/(\+?\d[\d\s\-]{7,16}\d)/);
+      return m ? m[1].replace(/[^\d+]/g, "") : "";
+    }
+
+    function phoneActions(text) {
+      const num = extractPhone(text);
+      if (!num) return "";
+      const wa = num.replace(/^\+/, "");
+      return `<div class="inline-actions">
+        <a class="btn sm" href="tel:${esc(num)}">Chiama</a>
+        <a class="btn sm" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>`;
+    }
+
+    function fieldHtml(lbl, val, opts = {}) {
+      if (!val) return "";
+      if (opts.secret) {
+        return `<div class="field-row">
+          <div class="field-lbl">${esc(lbl)}</div>
+          <div class="field-val" data-secret="1" data-val="${esc(val)}">••••••••</div>
+          <div class="inline-actions">
+            <button type="button" class="btn sm toggle-sec">Mostra</button>
+            <button type="button" class="btn sm copy-val" data-copy="${esc(val)}">Copia</button>
+          </div>
+        </div>`;
+      }
+      return `<div class="field-row">
+        <div class="field-lbl">${esc(lbl)}</div>
+        <div class="field-val">${esc(val)}</div>
+        ${opts.phone ? phoneActions(val) : ""}
+      </div>`;
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("searchInp").value.trim().toLowerCase();
+      const filtered = items.filter(it => {
+        if (activeFilter === "ALARM" && !it.has_alarm) return false;
+        if (activeFilter === "POOL" && !it.has_pool) return false;
+        if (activeFilter === "SV" && !it.has_sv) return false;
+        if (!q) return true;
+        return [it.name, it.code, it.loc, it.owner, it.hm].some(v => String(v || "").toLowerCase().includes(q));
+      }).sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">Nessun casale trovato. Usa <strong>+ Nuovo Casale</strong> o <strong>Importa JSON</strong> per popolare Firestore.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(it => `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">${esc(it.name)}</div>
+            ${it.code ? `<span class="code-tag">${esc(it.code)}</span>` : ""}
+          </div>
+          <div class="card-sub">${esc(it.loc || "—")}${it.hm ? ` · HM: ${esc(it.hm)}` : ""}</div>
+          <div class="badges">
+            ${it.has_alarm ? `<span class="bdg red">Allarme</span>` : ""}
+            ${it.has_sv ? `<span class="bdg">SimonsVoss</span>` : ""}
+            ${it.has_pool ? `<span class="bdg green">Piscina</span>` : ""}
+            ${it.extinguishers ? `<span class="bdg">Estintori</span>` : ""}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn sm primary open-det" data-id="${esc(it.id)}">Apri scheda</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".open-det").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentItem = items.find(x => x.id === btn.getAttribute("data-id"));
+          if (!currentItem) return;
+          currentTab = "contatti";
+          renderDetail();
+          document.getElementById("detailModal").classList.add("open");
+        });
+      });
+    }
+
+    function renderDetail() {
+      const it = currentItem;
+      if (!it) return;
+      document.getElementById("dmTitle").textContent = `${it.name}${it.code ? ` (${it.code})` : ""}`;
+      document.getElementById("dmSub").textContent = it.loc || "Castello di Reschio";
+      document.querySelectorAll("#dmTabs .tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-t") === currentTab));
+
+      let html = "";
+      if (currentTab === "contatti") {
+        html = fieldHtml("Proprietario", it.owner, { phone: true })
+          + fieldHtml("Telefoni fissi casale / note", it.phones, { phone: true })
+          + fieldHtml("House Manager", it.hm, { phone: true })
+          + fieldHtml("Supporto HM", it.hm_sup, { phone: true })
+          + fieldHtml("Maid", it.maid, { phone: true })
+          + fieldHtml("Giardiniere / Capo", it.gardener, { phone: true })
+          + fieldHtml("Elettricista", it.elec_staff, { phone: true })
+          + fieldHtml("Idraulico", it.plumber, { phone: true });
+      } else if (currentTab === "accessi") {
+        html = fieldHtml("Wi-Fi (Provider / SSID / AP)", it.wifi_info)
+          + fieldHtml("Password Wi-Fi", it.wifi_pass, { secret: true })
+          + fieldHtml("TV / Audio / Sonos", it.av)
+          + fieldHtml("Cancello & Modalità uscita", it.gate)
+          + fieldHtml("SimonsVoss", it.has_sv ? "Presente" : "Non segnalato");
+      } else if (currentTab === "sicurezza") {
+        html = fieldHtml("Impianto Allarme (codici solo in Reschio Allarmi)", it.alarm_info)
+          + fieldHtml("Posizione tastiera allarme", it.alarm_keypad)
+          + fieldHtml("Estintori (numero e ubicazione)", it.extinguishers)
+          + fieldHtml("Cassaforte & Videosorveglianza", it.safe_cctv);
+      } else {
+        html = fieldHtml("Riscaldamento / GPL / Caldaie", it.heating)
+          + fieldHtml("Elettricità (provider, kW, quadri, generatore)", it.power)
+          + fieldHtml("Acqua / Pozzo / Cisterne", it.water)
+          + fieldHtml("Piscina / Hot Tub & Locali tecnici", it.pool_tech);
+      }
+      const body = document.getElementById("dmBody");
+      body.innerHTML = html || `<div class="empty">Nessun dato compilato in questa sezione.</div>`;
+
+      body.querySelectorAll(".toggle-sec").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const valEl = btn.closest(".field-row").querySelector("[data-secret]");
+          if (valEl.textContent === "••••••••") {
+            valEl.textContent = valEl.getAttribute("data-val");
+            btn.textContent = "Nascondi";
+          } else {
+            valEl.textContent = "••••••••";
+            btn.textContent = "Mostra";
+          }
+        });
+      });
+      body.querySelectorAll(".copy-val").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(() => {
+            btn.textContent = "Copiato!";
+            setTimeout(() => { btn.textContent = "Copia"; }, 1200);
+          });
+        });
+      });
+    }
+
+    function openEdit(it = null) {
+      document.getElementById("emTitle").textContent = it ? `Modifica: ${it.name}` : "Nuovo Casale";
+      document.getElementById("f_id").value = it?.id || "";
+      ["name","code","loc","owner","hm","hm_sup","maid","gardener","elec_staff","plumber","phones","wifi_info","wifi_pass","av","gate","alarm_info","alarm_keypad","extinguishers","safe_cctv","heating","power","water","pool_tech"].forEach(k => {
+        document.getElementById("f_" + k).value = it?.[k] || "";
+      });
+      document.getElementById("f_has_alarm").checked = !!it?.has_alarm;
+      document.getElementById("f_has_pool").checked = !!it?.has_pool;
+      document.getElementById("f_has_sv").checked = !!it?.has_sv;
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    document.getElementById("dmTabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab-btn");
+      if (!b) return;
+      currentTab = b.getAttribute("data-t");
+      renderDetail();
+    });
+    document.getElementById("dmClose").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("emClose").addEventListener("click", () => document.getElementById("editModal").classList.remove("open"));
+    document.getElementById("newBtn").addEventListener("click", () => openEdit(null));
+    document.getElementById("dmEdit").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+      openEdit(currentItem);
+    });
+    document.getElementById("dmDel").addEventListener("click", async () => {
+      if (!currentItem || !confirm(`Eliminare la scheda "${currentItem.name}" da Firestore?`)) return;
+      await deleteDoc(doc(db, COL, currentItem.id));
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("editForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const id = document.getElementById("f_id").value;
+      const payload = { updatedAt: serverTimestamp() };
+      ["name","code","loc","owner","hm","hm_sup","maid","gardener","elec_staff","plumber","phones","wifi_info","wifi_pass","av","gate","alarm_info","alarm_keypad","extinguishers","safe_cctv","heating","power","water","pool_tech"].forEach(k => {
+        payload[k] = document.getElementById("f_" + k).value.trim();
+      });
+      payload.has_alarm = document.getElementById("f_has_alarm").checked;
+      payload.has_pool = document.getElementById("f_has_pool").checked;
+      payload.has_sv = document.getElementById("f_has_sv").checked;
+
+      if (id) await updateDoc(doc(db, COL, id), payload);
+      else await addDoc(collection(db, COL), payload);
+      document.getElementById("editModal").classList.remove("open");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const clean = items.map(({ id, updatedAt, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "reschio_casali_export.json";
+      a.click();
+    });
+
+    document.getElementById("importInp").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const arr = JSON.parse(await file.text());
+        if (!Array.isArray(arr)) throw new Error("JSON non valido: serve un array di casali.");
+        for (const obj of arr) {
+          await addDoc(collection(db, COL), { ...obj, updatedAt: serverTimestamp() });
+        }
+        alert(`Importati ${arr.length} casali su Firestore.`);
+      } catch (err) {
+        alert("Errore import: " + err.message);
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("filterPills").addEventListener("click", e => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      document.querySelectorAll("#filterPills .pill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      activeFilter = p.getAttribute("data-f");
+      renderGrid();
+    });
+    document.getElementById("searchInp").addEventListener("input", renderGrid);
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const err = document.getElementById("loginErr");
+      err.textContent = "Accesso in corso...";
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("emailInp").value.trim(), document.getElementById("passInp").value);
+        err.textContent = "";
+      } catch (e) {
+        err.textContent = "Credenziali non valide o accesso non autorizzato.";
+      }
+    });
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("appScreen").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-flex";
+        unsub = onSnapshot(collection(db, COL), snap => {
+          items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderGrid();
+        });
+      } else {
+        if (unsub) { unsub(); unsub = null; }
+        items = [];
+        document.getElementById("appScreen").style.display = "none";
+        document.getElementById("loginScreen").style.display = "flex";
+        document.getElementById("logoutBtn").style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
